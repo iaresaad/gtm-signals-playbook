@@ -1,0 +1,90 @@
+{
+  "_about": "Hard rules for first-touch emails, checked by tools/check_copy.py. These came from reviewing real drafts; edit them for your product and voice.",
+  "max_words": 110,
+  "paragraphs": 4,
+  "questions": 1,
+  "question_only_in_last_paragraph": true,
+  "banned_first_words": [
+    "we",
+    "i",
+    "our",
+    "my",
+    "us",
+    "just"
+  ],
+  "banned_phrases": {
+    "surveillance": [
+      "noticed",
+      "saw that",
+      "came across",
+      "spotted",
+      "caught my eye",
+      "found that",
+      "read that"
+    ],
+    "stale_role": [
+      "is open",
+      "role open",
+      "still open",
+      "unfilled",
+      "still hiring"
+    ],
+    "self_praise": [
+      "leading",
+      "innovative",
+      "cutting-edge",
+      "powerful",
+      "best-in-class",
+      "seamless",
+      "revolutionary",
+      "world-class",
+      "next-generation",
+      "AI-native",
+      "unique"
+    ],
+    "filler": [
+      "hope this finds you well",
+      "touching base",
+      "circling back",
+      "quick question",
+      "just checking in",
+      "I wanted to reach out"
+    ],
+    "weak_ask": [
+      "whoever owns",
+      "pick your brain"
+    ]
+  },
+  "banned_in_first_paragraph": [
+    "means",
+    "suggests",
+    "signals",
+    "usually",
+    "tends to",
+    "rather than",
+    "points to"
+  ],
+  "banned_patterns": {
+    "their team size stated back": "\\b\\d[\\d,]*\\s+(sellers|reps|AEs|account executives|enablers|engineers|employees|people on your team)\\b"
+  },
+  "leftover_patterns": [
+    "\\{\\{",
+    "\\}\\}",
+    "\\[[A-Z_ ]{3,}\\]",
+    "<[^>]+>"
+  ],
+  "subject": {
+    "max_chars": 60,
+    "banned_chars": [
+      "?",
+      "!"
+    ],
+    "banned_phrases": [
+      "re:",
+      "quick question",
+      "following up",
+      "checking in"
+    ],
+    "sentence_case": true
+  }
+}

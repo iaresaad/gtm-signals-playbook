@@ -1,0 +1,33 @@
+{
+  "_about": "Title dictionary and persona map. Matching is case-insensitive after normalisation. A title counts if it matches an include rule and no exclude rule. Match each person's primary current job only. Expect several revisions in the first 100 accounts; record each in changelog.",
+  "normalise": {"&": "and", "sr.": "senior", "vp": "vice president", "gtm": "go-to-market", "mgr": "manager"},
+  "seniority_prefixes": ["head of", "vice president", "director", "senior manager", "manager", "lead", "senior", "principal", "specialist", "associate"],
+  "counts": {
+    "buyer_count": {
+      "include_if_contains_all": [["<function word, e.g. enablement>"]],
+      "and_one_of": ["<qualifier, e.g. sales>", "revenue", "go-to-market", "field"],
+      "include_exact": ["<bare title that still counts, e.g. enablement manager>"],
+      "exclude_if_contains": ["<non-relevant function words, e.g. customer, talent, product>"]
+    },
+    "served_count": {
+      "include_if_contains": ["account executive", "<other titles in the served team>"],
+      "exclude_if_contains": ["<roles that look similar but aren't, e.g. sales development>"]
+    }
+  },
+  "personas": [
+    {"id": "function_leader", "branch": "A", "atl": true, "titles": ["vice president <function>", "head of <function>", "director of <function>"],
+     "cares_about": "programme quality at scale, proving impact to leadership"},
+    {"id": "function_doer", "branch": "B", "atl": false, "titles": ["<function> manager", "<function> programme manager", "<function> specialist"],
+     "cares_about": "getting admin and busywork off their desk"},
+    {"id": "served_leader", "branch": "C", "atl": true, "titles": ["vice president sales", "chief revenue officer", "head of sales"],
+     "cares_about": "the business metric your product moves"}
+  ],
+  "contact_plan": {
+    "small": {"primary": "function_doer", "backup": "function_leader", "escalation": "served_leader"},
+    "mid": {"primary": "function_doer", "backup": "function_leader", "escalation": "served_leader"},
+    "enterprise": {"primary": "workflow_owner", "backup": "function_doer", "escalation": "function_leader"}
+  },
+  "changelog": [
+    {"revision": 1, "date": "", "change": "first pass"}
+  ]
+}

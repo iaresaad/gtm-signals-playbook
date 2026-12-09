@@ -1,0 +1,7 @@
+company,domain,is_customer,open_deal,is_competitor,industry_approved,headcount,engineer_count,security_count,has_soc2,open_enterprise_ae_roles,trust_page_status,trust_page_checked,questionnaire_mention,grc_role_title,grc_role_date,security_leader_title,security_leader_start,eu_expansion_date,eu_country,sells_to_regulated,regulated_sector,funding_round,funding_date,incident_date
+Kestrel Ledger,kestrel.example,,,,yes,180,60,0,,3,in_progress,2026-12-01,,,,,,,,yes,banks,Series B,2026-07-14,
+Orbit Forms,orbit.example,,,,yes,420,140,2,yes,1,,,yes,Security Compliance Analyst,2026-11-18,,,2026-09-02,Germany,,,,,
+Tidewater Health Cloud,tidewater.example,,,,yes,900,300,4,yes,4,,,,GRC Manager,2026-11-25,Chief Information Security Officer,2026-10-01,,,yes,healthcare,,,
+Juniper Labs,juniper.example,,,,yes,35,20,0,,,,,,,,,,,,,,Seed,2026-10-10,
+Basalt Retail,basalt.example,,,,no,1200,80,1,,,,,,,,,,,,,,,,
+Cinder Analytics,cinder.example,,,,yes,260,90,1,,0,,,,,,Head of Security,2026-11-10,,,,,Series A,2026-04-01,2026-10-20

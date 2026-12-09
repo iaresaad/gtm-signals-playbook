@@ -1,0 +1,38 @@
+{
+  "_about": "Sales enablement SaaS (anonymised). Floor, filters and caps as run in production, phase-1 model. Tiers are provisional.",
+  "score_version": "enablement-phase1-v1",
+  "exclusions": [
+    {"field": "is_customer", "op": "truthy", "label": "customer"},
+    {"field": "open_deal", "op": "truthy", "label": "open deal"},
+    {"field": "is_competitor", "op": "truthy", "label": "competitor"}
+  ],
+  "floor": [
+    {"field": "industry_approved", "op": "truthy", "label": "industry not approved (B2B software or tech sales org)"},
+    {"field": "enabler_count", "op": ">=", "value": 1, "label": "no enablement person"},
+    {"field": "seller_count", "op": ">=", "value": 20, "label": "under 20 sellers"},
+    {"field": "seller_count", "op": "<=", "value": 1000, "label": "over 1,000 sellers (provisional ceiling)"},
+    {"field": "headcount", "op": "<=", "value": 20000, "label": "over 20,000 employees (provisional ceiling)"}
+  ],
+  "derived": {
+    "enabler_ratio": ["seller_count", "enabler_count"],
+    "sales_hiring_share": ["open_sales_roles", "seller_count"]
+  },
+  "filters": {
+    "team_structure": {"field": "enabler_count", "bands": [[1, 4, "army_of_one"], [4, 10, "lean_team"], [10, null, "segmented"]]},
+    "sales_hiring_pace": {"field": "sales_hiring_share", "bands": [[0, 0.10, "flat"], [0.10, 0.25, "moderate"], [0.25, null, "aggressive"]]},
+    "segment": {"field": "seller_count", "bands": [[20, 150, "small"], [150, 1000, "mid"], [1000, null, "enterprise"]]}
+  },
+  "plays": [
+    {"name": "Play 1: ramp cost", "when": [{"field": "team_structure", "op": "in", "value": ["lean_team", "segmented"]}]},
+    {"name": "Play 2: first platform", "when": [{"field": "team_structure", "op": "==", "value": "army_of_one"}]}
+  ],
+  "caps": {"hiring": 35, "web": 25},
+  "combined_caps": [{"groups": ["ratio", "hiring"], "cap": 40}],
+  "tiers": [
+    {"name": "Priority", "signal": "human_work_first"},
+    {"name": "Hot", "min": 60},
+    {"name": "Warm", "min": 30},
+    {"name": "Cold", "min": 1},
+    {"name": "Monitor", "min": 0}
+  ]
+}

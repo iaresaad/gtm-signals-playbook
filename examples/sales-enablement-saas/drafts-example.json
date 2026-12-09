@@ -1,0 +1,14 @@
+[
+  {"id": "good-1", "subject": "Onboarding the next AE cohort at Northwind",
+   "paragraphs": [
+     "Northwind posted a Sales Enablement Director role on 16 October.",
+     "Whoever takes that seat spends the first months scheduling sessions and chasing completions. With the admin automated, the first onboarding programme can be running in week two.",
+     "Example Co cut new-AE ramp from 16 weeks to 9 after moving onboarding onto the platform.",
+     "Want me to send the 30-day onboarding plan we'd draft for that hire?"]},
+  {"id": "bad-1", "subject": "Quick Question About Your Enablement Team?",
+   "paragraphs": [
+     "I noticed Northwind has a Sales Enablement Director role that is open, which suggests growth.",
+     "Our leading, AI-native platform helps teams like your 83 sellers. Does that sound useful?",
+     "Example Co loved it.",
+     "Worth a chat with {{first_name}}?"]}
+]
