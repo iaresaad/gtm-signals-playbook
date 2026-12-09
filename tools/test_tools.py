@@ -73,6 +73,16 @@ errs = score.validate(cfg, sig, ["company", "industry_approved"])
 expect("missing columns reported", any("doesn't have" in e for e in errs), True)
 expect("unknown op reported", any("unknown op" in e for e in score.validate(cfg, [{"id": "x", "when": [{"field": "a", "op": "exists"}]}], [])), True)
 
+# Static tier elevation: signals only move an account up
+ecfg = dict(cfg, elevation=[{"from": 2, "min_score": 40, "to": 1}, {"from": 3, "min_score": 40, "to": 2}])
+base_row = {"company": "E", "industry_approved": "yes", "enabler_count": "2", "seller_count": "80", "headcount": "400",
+            "enablement_role_date": "2026-11-20", "enablement_role_title": "Sales Enablement Manager",
+            "launches_last_6m": "3", "launch_pace": "increasing", "latest_launch_date": "2026-11-02", "is_software": "yes", "counts_checked": "2026-12-01", "open_sales_roles": "12"}
+up = score.score_row(dict(base_row, static_tier="3"), ecfg, sig, score.date(2026, 12, 9))
+expect("tier 3 with 40+ is elevated to 2", (up["effective_tier"], bool(up["elevation_reason"])), (2, True))
+low = score.score_row(dict(base_row, static_tier="1", enablement_role_date=""), ecfg, sig, score.date(2026, 12, 9))
+expect("tier 1 never moves down", low["effective_tier"], 1)
+
 # Missing values never pass numeric tests
 expect("empty is not >= 0", score.check({"x": ""}, {"field": "x", "op": ">=", "value": 0}), False)
 expect("text is not a number", score.num("n/a"), None)

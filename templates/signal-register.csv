@@ -1,0 +1,11 @@
+signal_id,description,level,source,pull_or_push,check_frequency,stored_in_field,update_rule,date_field,window_days,points,copy_safe,on_fire,cost_per_check,health_check,status,owner
+buyer_role_open,Job posted in the buyer function,account,job-posting search,pull,weekly (7-day window),buyer_role_title,overwrite,buyer_role_date,90,25,yes,re-score,about 2 credits a week,fires per week > 0,live,
+new_exec_buyer,New senior leader in the buyer function,account,job-change feed,pull,weekly,buyer_exec_name,overwrite,buyer_exec_hired_date,90,25,yes,re-score + alert owner if tier jumps,,fires per month > 0,parked,
+funding,Funding round,account,company data API,pull,weekly,funding_round,overwrite,funding_date,180,10,yes,re-score,,,live,
+competitor_engagement,Reacted to or commented on a competitor's post,person,LinkedIn engagement tool,push,daily,competitor_engaged (list),append + last date overwrite,competitor_engaged_last_date,60,8,no (use the topic),re-score + warm routing,,engagers per week by competitor,live,
+own_content_engagement,Engaged with your page or employees' posts,person,LinkedIn engagement tool,push,daily,engagement_best_type,best seen + last date overwrite,own_engaged_last_date,60,10,no (use the topic),warm routing; outreach from the post's author,,,live,
+review_site_follow,Follows you on a review site,person,review-site intent feed,pull,weekly,review_site_follows,set once,review_site_follow_date,90,15,no,warm list for agency,,,parked,
+web_key_page,Visited pricing or demo page,account,website visitor tool,push,real time,web_key_pages (list),append + last date overwrite,web_last_visit,30,15,no,re-score,,visits per week > 0,live,
+product_signup,Free-tier sign-up at the account,account (rollup),product analytics,push,daily,product_signup_date,set once,product_signup_date,60,20,no,sales assist task,,,live,
+product_paywall,Hit the paywall or a plan limit,account (rollup),product analytics,push,daily,product_paywall_date,overwrite,product_paywall_date,30,20,no,task for sales assist within a day,,,live,
+competitor_customer_won,A competitor's customer signed with you,account,CRM closed-won,push,on change,won_from_competitor,overwrite,won_date,60,30,yes (with permission),same-day alert to owners of that competitor's accounts,free,,live,

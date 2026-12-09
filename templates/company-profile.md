@@ -63,7 +63,7 @@ If an account matches both plays, which wins and why:
 |---|---|---|---|---|---|
 | | | | | | |
 
-Start with 5 to 8 you can collect today. List the rest as parked, with what they'd need.
+Start with 5 to 8 you can collect today. List the rest as parked, with what they'd need. Then fill in [`signal-register.csv`](signal-register.csv) for how each is tracked ([chapter 14](../playbook/14-signal-tracking.md)).
 
 ## 7. Personas
 

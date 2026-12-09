@@ -87,6 +87,8 @@ Mark every signal with one of:
 - **parked:** designed, waiting on a tool or budget. Scores 0
 - **inactive:** field exists so the schema doesn't need reopening, scores 0, clearly labelled so nobody reads an empty column as "nothing happened"
 
+How each signal is stored, refreshed and monitored once it's live is in [chapter 14](14-signal-tracking.md).
+
 ## How we picked ours
 
 We wrote the full list (about 30 signals) in week one, then cut it to what could fire with the tools we had. Twelve went live, plus two levels of human review. The rest stayed parked until a tool justified its cost: social listening was parked until the company ran ads, then a cheaper LinkedIn engagement tool made it worth turning on.

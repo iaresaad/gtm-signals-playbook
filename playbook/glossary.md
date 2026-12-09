@@ -16,6 +16,8 @@
 | **Credit** | A data vendor's billing unit. Its dollar price depends on your plan |
 | **Custom variable** | A per-lead field in the sending tool (e.g. the drafted subject and body) that the template inserts |
 | **De-anonymisation** | Matching a website visit to the company (sometimes the person) behind it |
+| **Effective tier** | The static tier after signals have raised it. Signals never lower it |
+| **Elevation reason** | The signals that raised an account's tier. What the rep leads with |
 | **Enabler** | In the first example, a person in sales enablement (the buyer function) |
 | **Exclusion** | A company you must never contact: customer, open deal, competitor, partner, do-not-contact |
 | **Fail fast** | Run the cheapest check first and stop at the first failure, so later paid checks never run |
@@ -31,15 +33,20 @@
 | **Queued** | Passed exclusions, approval and floor; ready for contacts and outreach |
 | **Ramp** | The time a new seller takes to reach full productivity |
 | **Reconcile** | Before adding new leads, removing not-yet-sent leads whose rows no longer pass |
+| **Rollup** | An account field computed from the people beneath it (e.g. people following you). Never written directly |
+| **Sales assist** | Reaching out to product users to learn the pain and get introduced to the budget holder |
 | **Score version** | A label stamped on every score so you know which weights produced it |
 | **Segment** | A size or maturity group that changes who you contact and how you frame value (small, mid, enterprise) |
 | **Send Ready** | A contact whose draft passed the rule check and the review, with a verified email on the account's domain |
 | **Served team** | The team your product serves or scales with (e.g. sellers, engineers) |
+| **Signal register** | One row per signal: source, refresh, storage, update rule, expiry, action, health check |
 | **Signal** | Dated evidence of pain or intent that earns points |
+| **Static tier** | An account tier set from fit and strategic value before any signals (Tier 1, 2, 3) |
 | **Strongest signal** | The highest-point signal that fired |
 | **Suppression list** | Everyone who must never be emailed again (opt-outs, bounces, complaints), shared across tools |
 | **Tier** | Priority, Hot, Warm, Cold, Monitor. Decides the action |
 | **Unibox** | HeyReach's shared inbox for all LinkedIn senders |
+| **Update rule** | How a field changes when new data arrives: overwrite, set once, append, rolling count, best seen, rollup |
 | **Warm signal** | A person engaging with your category or with you (visit, post reaction, sign-up) |
 | **Warm-up** | Sending low volumes between mailboxes for weeks so a new mailbox builds a sending reputation |
 | **Waterfall** | Trying data providers one after another until one returns a value, paying only for the first hit |

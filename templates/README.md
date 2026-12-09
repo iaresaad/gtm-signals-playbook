@@ -5,7 +5,8 @@ What every field in the config files and the accounts CSV means. Copy the templa
 | File | What it is |
 |---|---|
 | `company-profile.md` | The worksheet. Fill it in first |
-| `scoring.json` | Exclusions, floor, derived fields, filters, plays, caps, tiers, flags |
+| `scoring.json` | Exclusions, floor, derived fields, filters, plays, caps, tiers, flags, optional elevation |
+| `signal-register.csv` | One row per signal: source, pull or push, frequency, field, update rule, window, what happens when it fires, health check ([chapter 14](../playbook/14-signal-tracking.md)) |
 | `signals.json` | Every signal: points, conditions, date and expiry, opening-line sentence |
 | `personas.json` | Title dictionary and who to contact at which segment (a spec for your people searches; no tool reads it yet) |
 | `accounts-template.csv` | Column headers for the accounts the scorer reads |
@@ -45,6 +46,7 @@ Used in `exclusions`, `floor`, `floor_overrides`, `flags`, `plays[].when`, and s
 | `filters` | `"name": {"field": ..., "bands": [[min, max, "label"], ...]}`. Min inclusive, max exclusive, `null` for no max. No points |
 | `plays` | First play whose `when` conditions all hold. If none match, the row's `play_hint` column, else "unassigned" |
 | `flags` | Conditions that add a note (e.g. "being acquired") without changing the score |
+| `elevation` | Optional. `[{"from": 2, "min_score": 40, "to": 1}, ...]`. Needs a `static_tier` column (1 is highest). Signals only raise the tier; outputs `effective_tier` and `elevation_reason` |
 | `caps` | `"group": max` for each signal `cap_group` |
 | `combined_caps` | `{"groups": [...], "cap": n}` trims several groups together, for signals that measure the same pressure |
 | `tiers` | Checked in order. `{"name", "signal"}` matches if that signal fired; `{"name", "min"}` matches if score ≥ min |
@@ -86,6 +88,6 @@ One row per account. Empty cells are missing, never zero. Dates are YYYY-MM-DD. 
 
 ## Output columns
 
-`excluded_reason`, `floor_fail`, the derived and filter fields, `play`, `score`, `tier`, `flags`, `signals_fired`, `opening_line` (the strongest copy-safe, dated signal; empty means there's nothing safe to open an email with), `caller_context` (every fired signal, strongest first) and `score_version`. Rows are sorted by play, then tier, then score.
+`excluded_reason`, `floor_fail`, the derived and filter fields, `play`, `score`, `tier`, `flags`, `signals_fired`, `opening_line` (the strongest copy-safe, dated signal; empty means there's nothing safe to open an email with), `caller_context` (every fired signal, strongest first), `effective_tier` and `elevation_reason` (when `elevation` is set) and `score_version`. Rows are sorted by play, then tier, then score.
 
 The scorer warns when more than a quarter of 20 or more scored accounts land in the top numeric tier.

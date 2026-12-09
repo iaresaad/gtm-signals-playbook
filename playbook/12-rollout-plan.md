@@ -8,7 +8,7 @@ From a blank page to an always-on system in about six weeks, with a person appro
 - [ ] Pain statement in the customer's words
 - [ ] Floor rules, segments, two or three plays
 - [ ] Exclusion list: customers, open deals, competitors, partners
-- [ ] First signal list: 5 to 8 live, the rest parked ([`templates/signals.json`](../templates/signals.json))
+- [ ] First signal list: 5 to 8 live, the rest parked ([`templates/signals.json`](../templates/signals.json)), each with a row in the signal register ([`templates/signal-register.csv`](../templates/signal-register.csv))
 - [ ] Title dictionary v1 for each persona ([`templates/personas.json`](../templates/personas.json))
 - [ ] Unit costs for each tool, from the vendors' pricing pages, in dollars
 - [ ] Buy the sending domains and start mailbox warm-up now: it takes two to four weeks

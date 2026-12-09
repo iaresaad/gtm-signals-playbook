@@ -34,6 +34,7 @@ Every week, new candidate companies come in from discovery searches, job posting
 | 11 | [Lessons learned](playbook/11-lessons-learned.md) | Things that broke in production and the fix for each |
 | 12 | [Rollout plan](playbook/12-rollout-plan.md) | Week by week, from blank page to always-on |
 | 13 | [Architecture and stack](playbook/13-architecture-stack.md) | How the tables connect, the tools we used and alternatives, the research agent, warm routing, who does what |
+| 14 | [Signal tracking](playbook/14-signal-tracking.md) | Where each signal is stored, update rules, expiry, product usage, static tiers that signals raise, alerts, pull vs push, keeping sources honest |
 | | [Glossary](playbook/glossary.md) | Every term used here, in one line each |
 
 ## Messaging frameworks

@@ -20,6 +20,8 @@ Rules:
 - A signal with a date_field expires after window_days. Signals with copy_safe false never become the
   opening line; they still score and show in caller_context.
 - flags (optional) mark context such as "being acquired" without changing the score.
+- elevation (optional) reads a static_tier column (e.g. 1, 2, 3 from your account tiering) and raises it when the
+  score clears a bar. Signals only ever move an account up. elevation_reason lists the copy-safe signals behind it.
 
 Output: the input columns plus excluded_reason, floor_fail, derived and filter fields, play, score, tier, flags,
 signals_fired, opening_line (strongest copy-safe dated signal), caller_context (every fired signal) and
@@ -153,6 +155,8 @@ def validate(cfg, signals, header):
     need |= {f for pair in cfg.get("derived", {}).values() for f in pair}
     need |= {f["field"] for f in cfg.get("filters", {}).values()}
     need |= {s["date_field"] for s in signals if s.get("status", "live") == "live" and s.get("date_field")}
+    if cfg.get("elevation"):
+        need.add("static_tier")
     missing = sorted(need - computed - set(header))
     if missing:
         errors.append("columns the config reads but the CSV doesn't have: " + ", ".join(missing))
@@ -161,6 +165,8 @@ def validate(cfg, signals, header):
 
 def score_row(row, cfg, signals, today):
     out = {k: v for k, v in row.items() if k is not None}
+    if cfg.get("elevation"):
+        out.update({"effective_tier": "", "elevation_reason": ""})
     out.update({"excluded_reason": "", "floor_fail": "", "play": "", "score": "", "tier": "", "flags": "",
                 "signals_fired": "", "opening_line": "", "caller_context": "", "score_version": cfg["score_version"]})
 
@@ -230,6 +236,16 @@ def score_row(row, cfg, signals, today):
         if ("signal" in t and t["signal"] in ids) or ("min" in t and score >= t["min"]):
             tier = t["name"]
             break
+
+    if cfg.get("elevation"):
+        base = num(row.get("static_tier"))
+        eff = base
+        for rule in cfg["elevation"]:  # {"from": 2, "min_score": 40, "to": 1}
+            if base == rule["from"] and score >= rule["min_score"]:
+                eff = min(eff, rule["to"])
+        out["effective_tier"] = int(eff) if eff is not None else ""
+        if eff is not None and eff < base:
+            out["elevation_reason"] = " + ".join(s["label"] for s, _ in fired if s.get("copy_safe", True))
 
     ranked = sorted(fired, key=lambda sw: (-sw[0]["points"], -(sw[1].toordinal() if sw[1] else 0)))
     opener = next((s for s, w in ranked if s.get("copy_safe", True) and w), None)
