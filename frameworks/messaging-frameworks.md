@@ -44,14 +44,16 @@ Subject: <their problem, tied to the fact>
 <Ask in one of the four styles>
 ```
 
-**Example 1 (enablement, branch B):**
-> Northwind posted a Sales Enablement Director role on 16 October.
+**Example 1 (enablement, branch B, a programme manager):**
+> Northwind launched Northwind Benefits on 2 November.
 >
-> Whoever takes that seat spends the first months scheduling sessions and chasing completions. With the admin automated, the first onboarding programme can be running in week two.
+> Every rep now has a second product to learn, and the sessions, invites and reminders for that land on your desk. With the admin automated, launch training can be running in the first week.
 >
 > <Customer> cut new-AE ramp from 16 weeks to 9.
 >
-> Want me to send the 30-day onboarding plan we'd draft for that hire?
+> Want me to send the two-week launch training plan we'd run for Northwind Benefits?
+
+Northwind also posted a Sales Enablement Director role on 16 October, but that's this reader's future boss, so the launch is the better fact for them. The same role is a good opener for the VP Sales (branch C).
 
 **Example 2 (compliance, CTO):** see [examples/security-compliance-saas](../examples/security-compliance-saas/README.md).
 
@@ -140,7 +142,7 @@ Then: qualify (is it a priority, who else cares, what have they tried), then one
 
 ## 5. Warm-signal messages
 
-When the reason is engagement (they reacted to a competitor's post, visited pricing), don't say how you know. Use the topic, not the tracking.
+When the reason is engagement (they reacted to a competitor's post, visited pricing), don't say how you know. Open with the topic they engaged with.
 
 - Bad: "I saw you liked <competitor>'s post about onboarding."
 - Good: lead with a company fact as usual, and pick the theme that matches what they engaged with.

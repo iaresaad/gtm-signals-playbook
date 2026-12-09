@@ -24,7 +24,7 @@ Rotate the ask by contact so the same call to action doesn't go to everyone, and
 
 ### Hard rules we enforced
 
-These came from reviewing real drafts. Adapt them, but keep the idea that rules are checked by code, not by hoping the AI follows them.
+These came from reviewing real drafts. Adapt them, but keep the idea that code checks the rules; the AI's promise to follow them isn't enough.
 
 - Never "noticed", "saw", "came across", "spotted". State the fact.
 - First four words aren't "we", "I", "our", "my", "just".
@@ -38,7 +38,7 @@ These came from reviewing real drafts. Adapt them, but keep the idea that rules 
 
 [`tools/check_copy.py`](../tools/check_copy.py) checks the mechanical ones.
 
-## LinkedIn: a peer's note, not a pitch
+## LinkedIn: a peer's note
 
 LinkedIn messages that read like email get ignored. The format that worked:
 

@@ -10,16 +10,18 @@ From a blank page to an always-on system in about six weeks, with a person appro
 - [ ] Exclusion list: customers, open deals, competitors, partners
 - [ ] First signal list: 5 to 8 live, the rest parked ([`templates/signals.json`](../templates/signals.json))
 - [ ] Title dictionary v1 for each persona ([`templates/personas.json`](../templates/personas.json))
-- [ ] Unit costs for each tool, from the vendors' pricing pages
+- [ ] Unit costs for each tool, from the vendors' pricing pages, in dollars
+- [ ] Buy the sending domains and start mailbox warm-up now: it takes two to four weeks
 
 **Gate:** the founder or sales lead signs off the plays and the floor.
 
 ## Week 1: manual test on 30 accounts
 
-- [ ] Pick 30 accounts: 10 customers, 10 lost deals or poor fits, 10 unknowns
+- [ ] Pick 30 accounts: 10 customers, 10 lost deals or poor fits, 10 unknowns (leave `is_customer` blank on this test copy, or the customers come out Excluded)
 - [ ] Collect the floor fields and signals by hand or with one-off API calls
 - [ ] Score them with [`tools/score.py`](../tools/score.py)
 - [ ] Check: do customers pass the floor? Do poor fits fail? Is the distribution sane (no more than a quarter Hot)?
+- [ ] If you plan to call: test mobile coverage on 50 real contacts. Under about 50%, fix the phone source before hiring a caller
 - [ ] Adjust thresholds and weights, bump the version, re-score
 
 **Gate:** the ranking looks right to someone who knows the accounts.
@@ -32,7 +34,7 @@ From a blank page to an always-on system in about six weeks, with a person appro
 - [ ] Write the LinkedIn DM1 to DM3 in your own voice
 - [ ] Have a salesperson mark each draft send or fix, with a reason, and turn the reasons into rules
 
-**Gate:** a person approves the copy and the first recipients. Send the first batch by hand.
+**Gate:** a person approves the copy and the first recipients. Send the first small batch by hand (LinkedIn, or email from mailboxes that have finished warming).
 
 ## Weeks 3 and 4: build the pipeline
 
@@ -40,7 +42,7 @@ From a blank page to an always-on system in about six weeks, with a person appro
 - [ ] Contacts table: persona roles per account, find person, find email, domain check, draft, rule check, review, Send Ready
 - [ ] Every paid column gated; auto-run off
 - [ ] 5-row test against values you know, then 50 rows
-- [ ] Sending: mailboxes warmed, campaigns created, LinkedIn senders connected
+- [ ] Sending: warm-up finished, campaigns created, LinkedIn senders connected
 - [ ] Push scripts with every guard from [08](08-always-on-ops.md), with a dry-run mode
 
 **Gate:** dry run shows who would be sent and why each held row was held. A person approves the first automated batch.

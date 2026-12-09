@@ -23,24 +23,23 @@
       "read that"
     ],
     "stale_role": [
-      "is open",
-      "role open",
-      "still open",
       "unfilled",
       "still hiring"
     ],
     "self_praise": [
-      "leading",
+      "industry-leading",
+      "market-leading",
+      "leading platform",
       "innovative",
       "cutting-edge",
-      "powerful",
       "best-in-class",
       "seamless",
       "revolutionary",
       "world-class",
       "next-generation",
       "AI-native",
-      "unique"
+      "powerful platform",
+      "game-changing"
     ],
     "filler": [
       "hope this finds you well",
@@ -65,7 +64,8 @@
     "points to"
   ],
   "banned_patterns": {
-    "their team size stated back": "\\b\\d[\\d,]*\\s+(sellers|reps|AEs|account executives|enablers|engineers|employees|people on your team)\\b"
+    "their team size stated back": "\\b\\d[\\d,]*\\s+(sellers|reps|AEs|account executives|enablers|engineers|employees|people on your team)\\b",
+    "a role called open": "\\b(open|unfilled|vacant)\\b[^.?!]{0,40}\\b(role|roles|position|positions|seat|req|reqs|job|jobs|opening|headcount)\\b|\\b(role|roles|position|positions|seat|job|jobs)\\b[^.?!]{0,30}\\b(is|are|remains|remain|still|stays)\\s+(open|unfilled|vacant)\\b"
   },
   "leftover_patterns": [
     "\\{\\{",
@@ -86,5 +86,6 @@
       "checking in"
     ],
     "sentence_case": true
-  }
+  },
+  "first_paragraph_needs_date": true
 }

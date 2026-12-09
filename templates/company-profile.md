@@ -57,6 +57,14 @@ Who does what, how often, and what it costs. Use the customer's own words from c
 
 If an account matches both plays, which wins and why:
 
+## 6b. Signals
+
+| Signal | Why it means pain or intent now | Where the data comes from | Date field | Window (days) | Safe to say in copy? |
+|---|---|---|---|---|---|
+| | | | | | |
+
+Start with 5 to 8 you can collect today. List the rest as parked, with what they'd need.
+
 ## 7. Personas
 
 | Persona | Titles | Message branch | ATL / BTL | Contact at which segments |

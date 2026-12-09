@@ -14,20 +14,22 @@ The first weights are guesses. Replies and meetings tell you which guesses were 
 | LinkedIn | Invites, accepted, replied | |
 | Meetings | Booked, by source, signal and persona | |
 
+The honest state of our numbers: the system had been running about three weeks when this was written, with a few hundred people contacted. Replies so far were a handful (one interested, one referral to the right person, one engaged conversation, one no, several auto-replies), and too early for meeting rates. Treat the method as tested for mechanics and cost, not yet for conversion. Fill in your own column and judge from that.
+
 ## Learning tables
 
 Every sent message carries what produced it: source, play, segment, persona branch, strongest signal, ask style, prompt version, score version. Then you can answer:
 
-- **Reply rate by strongest signal.** Which signals start conversations? Raise their points. A signal with no replies after 100+ sends gets its points cut or goes to context only.
+- **Reply rate by strongest signal.** Which signals start conversations? Raise their points. At typical reply rates of 1 to 5%, a few hundred sends per signal is the minimum before cutting one; zero replies in 100 sends happens by chance often enough to mislead.
 - **Meetings by tier.** If Warm books as many meetings as Hot, the tiers aren't separating.
 - **Reply rate by persona branch and ask style.** Which openers and asks work for whom.
 - **Pass rate by source.** Which sources are worth the screening cost.
 
-Wait for volume before acting. Under about 100 sends per group, differences are mostly noise.
+Wait for volume before acting. Telling a 3% reply rate from a 5% one takes about 1,000 sends per group. Below that, trust large gaps only (one signal at 8%, another at 1%), and lean on what the replies say.
 
 ## Calibrate thresholds from customers
 
-For open thresholds (what counts as "aggressive hiring"? what team size splits small from mid?), measure your 10 to 20 best customers and 50 lookalikes on the same fields. The median of accounts you've already won is a defensible threshold. A round number isn't.
+For open thresholds (what counts as "aggressive hiring"? what team size splits small from mid?), measure your 10 to 20 best customers and 50 lookalikes on the same fields. For a band that separates segments, the median of your customers is a defensible split. For a floor, go just below the smallest customer ([01](01-icp-pain-plays.md)); the median would exclude half of them. A round number is a guess either way.
 
 ## Evolving the model
 

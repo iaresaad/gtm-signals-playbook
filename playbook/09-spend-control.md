@@ -17,6 +17,8 @@ Before building, read each vendor's pricing page and write down the cost of ever
 | AI column run | a few cents with your own model key |
 | Email finder lookup | about 1 token per found email |
 
+A credit is the vendor's own unit, and its dollar price depends on the plan. Get the price per credit (and per action run, per lookup) in writing before you build, and turn every estimate below into dollars.
+
 ## Cost per queued account
 
 Add up the steps a typical queued account goes through. Our first design cost about 1.4 people-data credits per queued account. An audit cut it to about 0.4 (minus 70%) with four changes:
@@ -34,7 +36,7 @@ Do this audit once the first version works. Ask, for every paid column: what rea
 - Each count runs only if the previous one passed.
 - Keep existing results: a re-run never re-buys a value that's already there.
 - Freeze request bodies in version control. A changed field list can add a premium field to every row.
-- Alert if the cost per row goes above a threshold (we used 0.3 credits).
+- Alert if the cost per candidate row goes above a threshold (we used 0.3 credits, against about 0.25 expected).
 
 ## Weekly budget
 

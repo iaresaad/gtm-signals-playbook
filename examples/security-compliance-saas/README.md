@@ -14,7 +14,7 @@ A 200-person SaaS company loses a six-figure enterprise deal because it has no S
 | Lead signals | Hiring sellers, enablement job posts, launches | Enterprise AE hiring, "SOC 2 in progress" on the trust page, GRC job posts, new security leader |
 | Floor | Enablers ≥ 1, sellers 20 to 1,000 | 50 to 3,000 employees, 10+ engineers. No minimum security team: zero is the best case for Play A |
 | Plays split on | Team structure (one enabler or a team) | Certification status (first certificate or scaling) |
-| Sensitive signal | None | Public security incident: scores 10 as caller context, never mentioned in copy |
+| Sensitive signal | Website visits: score, never mentioned | Public security incident: scores 10 as caller context (`copy_safe: false`), never in copy |
 | Who to contact | Enablement doer, then leader | Small: CTO or VP Engineering. Mid: head of security or GRC lead. Plus the sales leader whose deals are blocked |
 
 ## Plays
@@ -32,21 +32,23 @@ A 200-person SaaS company loses a six-figure enterprise deal because it has no S
 python3 ../../tools/score.py --config scoring.json --signals signals.json --accounts accounts.csv --today 2026-12-09
 ```
 
-Three of the four scored accounts land on exactly 65 with completely different signals. That's the "everything scores the same" problem from chapter 3: on a real list, widen the gaps between points, or split the deals cap so a trust-page "in progress" (a dated, deal-blocking fact) outranks generic regulated-sector exposure.
+Two of the four scored accounts land on exactly 65 with completely different signals. On a real list, that's the "everything scores the same" problem from chapter 3: widen the gaps between points, so that a dated, deal-blocking fact (SOC 2 "in progress" while hiring enterprise AEs) outranks a general security hire.
+
+Selling into banks or healthcare is company shape, not pain, so it's a flag (it changes the messaging) rather than points.
 
 ## Messaging, same frameworks, different facts
 
 **Email, Play A, to a CTO:**
 
-> Kestrel Ledger has three enterprise AE roles posted, and the trust page lists SOC 2 as in progress.
+> Kestrel Ledger has posted three enterprise AE roles since 15 September.
 >
-> Enterprise security reviews usually land on whoever wrote the infrastructure, which turns into weeks of screenshots. With evidence collected automatically from your cloud and HR tools, the audit window can start in a month.
+> Enterprise buyers ask for a SOC 2 report in the first security review, and the evidence work usually lands on whoever built the infrastructure. With evidence collected automatically from your cloud and HR tools, the audit window can open within a month.
 >
-> <Customer> went from kickoff to SOC 2 Type I in 7 weeks.
+> Ridgeway Payments (made up) went from kickoff to SOC 2 Type I in 7 weeks.
 >
 > Want me to send the readiness checklist we'd run against your current stack?
 
-Fact paragraph: dated and specific. Pain paragraph: the work it creates for this reader, then the outcome. Proof: one customer, matched. Ask: send_plan.
+Fact: one, dated, public. Pain: the work it creates for this reader, then the outcome. Proof: one customer, matched. Ask: send_plan. The trust page saying "in progress" is the second-best fact; save it for email 2.
 
 **LinkedIn DM1, to a head of security:**
 
@@ -56,6 +58,6 @@ Fact paragraph: dated and specific. Pain paragraph: the work it creates for this
 >
 > Made me wonder if it's the same for you, or whether you've cracked it?
 
-**Call opener, VP Sales:** "You've posted three enterprise AE roles since September. When an enterprise prospect asks for a SOC 2 report today, what do your reps tell them?"
+**Call opener, VP Sales:** "You've posted three enterprise AE roles since 15 September. When an enterprise prospect asks for a SOC 2 report today, what do your reps tell them?"
 
 Never in any of these: the incident, the headcount, "I noticed".

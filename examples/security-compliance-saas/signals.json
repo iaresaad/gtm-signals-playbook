@@ -1,32 +1,183 @@
 {
-  "_about": "Signals for a compliance product. The pain is a dated obligation (an audit, a deal, a regulation), so events and deadlines lead, not headcount growth.",
+  "_about": "Signals for a compliance product. The pain is a dated obligation (an audit, a deal, a regulation), so events and deadlines lead, not headcount growth. Selling into regulated sectors is company shape, so it is a flag for messaging, not points.",
   "signals": [
-    {"id": "enterprise_sales_push", "label": "Hiring enterprise AEs (moving upmarket, deals will need a certification)", "category": "deals", "points": 25, "cap_group": "deals", "status": "live",
-     "when": [{"field": "open_enterprise_ae_roles", "op": ">=", "value": 2}], "sentence": "{company} has {open_enterprise_ae_roles} enterprise AE roles posted"},
-    {"id": "trust_page_in_progress", "label": "Trust page says certification 'in progress'", "category": "deals", "points": 20, "cap_group": "deals", "status": "live",
-     "when": [{"field": "trust_page_status", "op": "==", "value": "in_progress"}], "date_field": "trust_page_checked", "window_days": 60,
-     "sentence": "{company}'s trust page lists SOC 2 as in progress"},
-    {"id": "security_questionnaire_role", "label": "Posting mentions security questionnaires", "category": "deals", "points": 15, "cap_group": "deals", "status": "live",
-     "when": [{"field": "questionnaire_mention", "op": "truthy"}], "sentence": "{company}'s {grc_role_title} posting covers security questionnaires"},
-    {"id": "grc_role_posted", "label": "GRC / compliance role posted", "category": "security_hiring", "points": 25, "cap_group": "security_hiring", "status": "live",
-     "when": [{"field": "grc_role_title", "op": "present"}], "date_field": "grc_role_date", "window_days": 90,
-     "sentence": "{company} posted a {grc_role_title} role on {grc_role_date}"},
-    {"id": "first_security_hire", "label": "First security hire or new CISO, last 90 days", "category": "security_hiring", "points": 30, "cap_group": "security_hiring", "status": "live",
-     "when": [{"field": "security_leader_title", "op": "present"}], "date_field": "security_leader_start", "window_days": 90,
-     "sentence": "{company} brought on a {security_leader_title} on {security_leader_start}"},
-    {"id": "eu_expansion", "label": "Opened an EU office or started hiring in the EU", "category": "regulatory", "points": 15, "cap_group": "regulatory", "status": "live",
-     "when": [{"field": "eu_expansion_date", "op": "present"}], "date_field": "eu_expansion_date", "window_days": 180,
-     "sentence": "{company} started hiring in {eu_country} on {eu_expansion_date}"},
-    {"id": "regulated_customers", "label": "Sells to banks, insurers or healthcare (sector rules apply)", "category": "regulatory", "points": 15, "cap_group": "regulatory", "status": "live",
-     "when": [{"field": "sells_to_regulated", "op": "truthy"}], "sentence": "{company} sells into {regulated_sector}"},
-    {"id": "funding_recent", "label": "Series A to C in the last 9 months", "category": "financial", "points": 15, "cap_group": "financial", "status": "live",
-     "when": [{"field": "funding_round", "op": "in", "value": ["Series A", "Series B", "Series C"]}], "date_field": "funding_date", "window_days": 270,
-     "sentence": "{company} raised a {funding_round} on {funding_date}"},
-    {"id": "public_incident", "label": "Public security incident (context for the caller, never in copy)", "category": "event", "points": 10, "cap_group": "event", "status": "live",
-     "when": [{"field": "incident_date", "op": "present"}], "date_field": "incident_date", "window_days": 120, "sentence": "{company} had a public security incident"},
-    {"id": "security_stretched", "label": "Over 50 engineers per security person", "category": "pressure", "points": 10, "cap_group": "pressure", "status": "live",
-     "when": [{"field": "engineers_per_security", "op": ">", "value": 50}], "sentence": "{company} has one security person per {engineers_per_security} engineers"},
-    {"id": "incumbent_renewal", "label": "Incumbent compliance tool renewal within 90 days", "category": "competitive", "points": 25, "cap_group": "competitive", "status": "parked",
-     "when": [{"field": "incumbent_renewal_date", "op": "present"}], "_needs": "tech-stack data with renewal dates"}
+    {
+      "id": "enterprise_sales_push",
+      "label": "Hiring enterprise AEs (moving upmarket, deals will need a certification)",
+      "category": "deals",
+      "points": 25,
+      "cap_group": "deals",
+      "status": "live",
+      "when": [
+        {
+          "field": "open_enterprise_ae_roles",
+          "op": ">=",
+          "value": 2
+        }
+      ],
+      "sentence": "{company} has posted {open_enterprise_ae_roles} enterprise AE roles since {enterprise_ae_first_posted}",
+      "date_field": "enterprise_ae_first_posted",
+      "window_days": 90
+    },
+    {
+      "id": "trust_page_in_progress",
+      "label": "Trust page says certification 'in progress'",
+      "category": "deals",
+      "points": 20,
+      "cap_group": "deals",
+      "status": "live",
+      "when": [
+        {
+          "field": "trust_page_status",
+          "op": "==",
+          "value": "in_progress"
+        }
+      ],
+      "date_field": "trust_page_checked",
+      "window_days": 60,
+      "sentence": "{company}'s trust page lists SOC 2 as in progress (checked {trust_page_checked})"
+    },
+    {
+      "id": "security_questionnaire_role",
+      "label": "Posting mentions security questionnaires",
+      "category": "deals",
+      "points": 15,
+      "cap_group": "deals",
+      "status": "live",
+      "when": [
+        {
+          "field": "questionnaire_mention",
+          "op": "truthy"
+        }
+      ],
+      "sentence": "{company}'s {grc_role_title} posting covers security questionnaires",
+      "date_field": "grc_role_date",
+      "window_days": 90
+    },
+    {
+      "id": "grc_role_posted",
+      "label": "GRC / compliance role posted",
+      "category": "security_hiring",
+      "points": 25,
+      "cap_group": "security_hiring",
+      "status": "live",
+      "when": [
+        {
+          "field": "grc_role_title",
+          "op": "present"
+        }
+      ],
+      "date_field": "grc_role_date",
+      "window_days": 90,
+      "sentence": "{company} posted a {grc_role_title} role on {grc_role_date}"
+    },
+    {
+      "id": "first_security_hire",
+      "label": "First security hire or new CISO, last 90 days",
+      "category": "security_hiring",
+      "points": 30,
+      "cap_group": "security_hiring",
+      "status": "live",
+      "when": [
+        {
+          "field": "security_leader_title",
+          "op": "present"
+        }
+      ],
+      "date_field": "security_leader_start",
+      "window_days": 90,
+      "sentence": "{company} brought on a {security_leader_title} on {security_leader_start}"
+    },
+    {
+      "id": "eu_expansion",
+      "label": "Opened an EU office or started hiring in the EU",
+      "category": "regulatory",
+      "points": 15,
+      "cap_group": "regulatory",
+      "status": "live",
+      "when": [
+        {
+          "field": "eu_expansion_date",
+          "op": "present"
+        }
+      ],
+      "date_field": "eu_expansion_date",
+      "window_days": 180,
+      "sentence": "{company} started hiring in {eu_country} on {eu_expansion_date}"
+    },
+    {
+      "id": "funding_recent",
+      "label": "Series A to C in the last 9 months",
+      "category": "financial",
+      "points": 15,
+      "cap_group": "financial",
+      "status": "live",
+      "when": [
+        {
+          "field": "funding_round",
+          "op": "in",
+          "value": [
+            "Series A",
+            "Series B",
+            "Series C"
+          ]
+        }
+      ],
+      "date_field": "funding_date",
+      "window_days": 270,
+      "sentence": "{company} raised a {funding_round} on {funding_date}"
+    },
+    {
+      "id": "public_incident",
+      "label": "Public security incident (context for the caller, never in copy)",
+      "category": "event",
+      "points": 10,
+      "cap_group": "event",
+      "status": "live",
+      "when": [
+        {
+          "field": "incident_date",
+          "op": "present"
+        }
+      ],
+      "date_field": "incident_date",
+      "window_days": 120,
+      "sentence": "{company} had a public security incident on {incident_date} (caller context only, never in copy)",
+      "copy_safe": false
+    },
+    {
+      "id": "security_stretched",
+      "label": "Over 50 engineers per security person",
+      "category": "pressure",
+      "points": 10,
+      "cap_group": "pressure",
+      "status": "live",
+      "when": [
+        {
+          "field": "engineers_per_security",
+          "op": ">",
+          "value": 50
+        }
+      ],
+      "sentence": "{company}: about {engineers_per_security} engineers per security person (caller context, never in copy)",
+      "copy_safe": false,
+      "date_field": "counts_checked",
+      "window_days": 90
+    },
+    {
+      "id": "incumbent_renewal",
+      "label": "Incumbent compliance tool renewal within 90 days",
+      "category": "competitive",
+      "points": 25,
+      "cap_group": "competitive",
+      "status": "parked",
+      "when": [
+        {
+          "field": "incumbent_renewal_date",
+          "op": "present"
+        }
+      ],
+      "_needs": "tech-stack data with renewal dates"
+    }
   ]
 }

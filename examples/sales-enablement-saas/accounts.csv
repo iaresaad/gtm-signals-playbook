@@ -1,13 +1,13 @@
-company,domain,is_customer,open_deal,is_competitor,industry_approved,is_software,headcount,enabler_count,seller_count,open_sales_roles,review,enablement_role_title,enablement_role_date,unusual_title,launches_last_6m,launch_pace,latest_launch,latest_launch_date,acquisition_role,acquisition_name,acquisition_date,funding_round,funding_date,web_key_page,web_visitors,web_last_visit
-Northwind Payroll,northwind.example,,,,yes,yes,900,1,83,4,,Sales Enablement Director,2026-10-16,,3,increasing,Northwind Benefits,2026-11-02,,,,,,,,
-Lumen Analytics,lumen.example,,,,yes,yes,2400,5,310,95,,Revenue Enablement Manager,2026-11-20,yes,1,flat,,,acquirer,Brightwave,2026-09-30,Series C,2026-03-11,yes,3,2026-12-01
-Brightpath HR,brightpath.example,,,,yes,yes,450,2,60,6,work_first,,,,0,,,,,,,,,,,
-Copperline Security,copperline.example,,,,yes,yes,3100,12,640,40,,,,,2,increasing,Copperline Edge,2026-10-08,,,,,,,1,2026-12-05
-Fieldstone Logistics,fieldstone.example,,,,no,no,8000,3,400,30,,,,,,,,,,,,,,,,
-Quartz CRM,quartz.example,yes,,,yes,yes,1500,6,200,20,,,,,,,,,,,,,,,,
-Meridian Data,meridian.example,,,,yes,yes,700,0,90,10,,,,,,,,,,,,,,,,
-Harbor Cloud,harbor.example,,,,yes,yes,1200,1,140,45,,Enablement Manager,2026-06-01,,0,,,,target,,2026-11-15,,,,,
-Atlas Billing,atlas.example,,yes,,yes,yes,600,2,75,5,,,,,,,,,,,,,,,,
-Vela Health Software,vela.example,,,,yes,yes,5200,9,520,60,worth_a_look,Sales Readiness Lead,2026-11-28,,1,flat,,,,,,Series D,2026-05-20,,,
-Pinecrest Commerce,pinecrest.example,,,,yes,yes,300,1,18,3,,,,,,,,,,,,,,,,
-Sable Devices,sable.example,,,,yes,yes,4000,4,820,35,,,,,,,,,,,,,,,,
+company,domain,source,source_detail,is_customer,open_deal,is_competitor,industry_approved,is_software,headcount,enabler_count,seller_count,open_sales_roles,review,enablement_role_title,enablement_role_date,unusual_title,launches_last_6m,launch_pace,latest_launch,latest_launch_date,acquisition_role,acquisition_name,acquisition_date,funding_round,funding_date,web_key_page,web_visitors,web_last_visit,counts_checked,review_date
+Northwind Payroll,northwind.example,discovery search,query batch 1,,,,yes,yes,900,1,83,4,,Sales Enablement Director,2026-10-16,,3,increasing,Northwind Benefits,2026-11-02,,,,,,,,,2026-12-01,
+Lumen Analytics,lumen.example,website,visitor tool,,,,yes,yes,2400,5,310,95,,Revenue Enablement Manager,2026-11-20,yes,1,flat,,,acquirer,Brightwave,2026-09-30,Series C,2026-03-11,yes,3,2026-12-01,2026-12-01,
+Brightpath HR,brightpath.example,human review,Nov sales review,,,,yes,yes,450,2,60,6,work_first,,,,0,,,,,,,,,,,,2026-12-01,2026-11-02
+Copperline Security,copperline.example,discovery search,query batch 1,,,,yes,yes,3100,12,640,40,,,,,2,increasing,Copperline Edge,2026-10-08,,,,,,,1,2026-12-05,2026-12-01,
+Fieldstone Logistics,fieldstone.example,discovery search,query batch 1,,,,no,no,8000,3,400,30,,,,,,,,,,,,,,,,,2026-12-01,
+Quartz CRM,quartz.example,discovery search,query batch 1,yes,,,yes,yes,1500,6,200,20,,,,,,,,,,,,,,,,,2026-12-01,
+Meridian Data,meridian.example,discovery search,query batch 1,,,,yes,yes,700,0,90,10,,,,,,,,,,,,,,,,,2026-12-01,
+Harbor Cloud,harbor.example,discovery search,query batch 1,,,,yes,yes,1200,1,140,45,,Enablement Manager,2026-06-01,,0,,,,target,,2026-11-15,,,,,,2026-12-01,
+Atlas Billing,atlas.example,discovery search,query batch 1,,yes,,yes,yes,600,2,75,5,,,,,,,,,,,,,,,,,2026-12-01,
+Vela Health Software,vela.example,discovery search,query batch 1,,,,yes,yes,5200,9,520,60,worth_a_look,Sales Readiness Lead,2026-11-28,,1,flat,,,,,,Series D,2026-05-20,,,,2026-12-01,2026-11-02
+Pinecrest Commerce,pinecrest.example,discovery search,query batch 1,,,,yes,yes,300,1,18,3,,,,,,,,,,,,,,,,,2026-12-01,
+Sable Devices,sable.example,discovery search,query batch 1,,,,yes,yes,4000,4,820,35,,,,,,,,,,,,,,,,,2026-12-01,

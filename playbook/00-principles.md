@@ -6,7 +6,7 @@ Every later chapter applies these. When a decision isn't covered anywhere, decid
 
 Keep them separate.
 
-- **Floor:** pass or fail. "Could this company ever buy?" A company that fails is excluded, not scored zero. Example: at least one person in the buyer function and at least 20 people in the team the product serves.
+- **Floor:** pass or fail. "Could this company ever buy?" A company that fails isn't scored or contacted. Example: at least one person in the buyer function and at least 20 people in the team the product serves.
 - **Filters:** no points. They decide which play an account belongs to and how you pitch it. Example: team size decides whether you sell "your first platform" or "replace your five tools".
 - **Points:** only evidence that the company has the problem now, or is shopping. Example: they posted a job for the role your product makes easier.
 

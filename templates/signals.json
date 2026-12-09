@@ -1,29 +1,166 @@
 {
-  "_about": "One entry per signal. status: live (scores), parked (designed, waiting on data, scores 0), inactive (field kept, scores 0). when/requires: list of conditions, all must hold (ops: truthy, falsy, present, >=, >, <=, <, ==, !=, in, not_in). date_field + window_days make a signal expire. sentence becomes the opening line; {column} is filled from the row. cap_group: signals in one group share a cap (see scoring.json).",
+  "_about": "One entry per signal. Full field reference: templates/README.md. Every signal needs a date_field and window_days so it expires; snapshot signals (hiring pace, ratios) use counts_checked, the day the data was taken. copy_safe false = scores and shows to the caller, never becomes the email's opening line.",
   "signals": [
-    {"id": "human_work_first", "label": "Sales lead marked 'work first'", "category": "human review", "points": 30, "cap_group": "human", "status": "live",
-     "when": [{"field": "review", "op": "==", "value": "work_first"}], "sentence": "{company} was marked work-first in the sales review"},
-    {"id": "buyer_role_posted", "label": "Job posted in the buyer function", "category": "hiring", "points": 25, "cap_group": "hiring", "status": "live",
-     "when": [{"field": "buyer_role_title", "op": "present"}], "date_field": "buyer_role_date", "window_days": 120,
-     "sentence": "{company} posted a {buyer_role_title} role on {buyer_role_date}"},
-    {"id": "aggressive_hiring", "label": "Aggressive hiring in the served team", "category": "hiring", "points": 20, "cap_group": "hiring", "status": "live",
-     "when": [{"field": "hiring_pace", "op": "==", "value": "aggressive"}], "sentence": "{company} has {open_served_roles} open roles in the team"},
-    {"id": "new_buyer_exec", "label": "New exec in the buyer function", "category": "hiring", "points": 30, "cap_group": "hiring", "status": "parked",
-     "when": [{"field": "buyer_exec_hired_date", "op": "present"}], "date_field": "buyer_exec_hired_date", "window_days": 90,
-     "sentence": "{company} hired {buyer_exec_name} as {buyer_exec_title} on {buyer_exec_hired_date}"},
-    {"id": "acquisition_as_acquirer", "label": "Acquired a company", "category": "event", "points": 20, "cap_group": "event", "status": "live",
-     "when": [{"field": "acquisition_role", "op": "==", "value": "acquirer"}], "date_field": "acquisition_date", "window_days": 180,
-     "sentence": "{company} announced the {acquisition_name} acquisition on {acquisition_date}"},
-    {"id": "funding_recent", "label": "Funding round, last 12 months", "category": "financial", "points": 15, "cap_group": "financial", "status": "live",
-     "when": [{"field": "funding_round", "op": "present"}], "date_field": "funding_date", "window_days": 365,
-     "sentence": "{company} raised a {funding_round} on {funding_date}"},
-    {"id": "web_key_page", "label": "Visited pricing, demo or integrations", "category": "intent", "points": 20, "cap_group": "web", "status": "live",
-     "when": [{"field": "web_key_page", "op": "truthy"}], "date_field": "web_last_visit", "window_days": 30,
-     "sentence": "Someone at {company} looked at pricing on {web_last_visit}"},
-    {"id": "li_engaged_competitor", "label": "Engaged with a competitor's LinkedIn post", "category": "social", "points": 15, "cap_group": "social", "status": "parked",
-     "when": [{"field": "li_competitor_engagers", "op": ">=", "value": 1}], "date_field": "li_last_engaged", "window_days": 60,
-     "sentence": "People at {company} have been engaging with posts on this topic"},
-    {"id": "ratio_stretched", "label": "Buyer function stretched thin", "category": "pressure", "points": 15, "cap_group": "ratio", "status": "live",
-     "when": [{"field": "coverage_ratio", "op": ">", "value": 100}], "sentence": "{company} has one person in the function per {coverage_ratio} people served"}
+    {
+      "id": "human_work_first",
+      "label": "Sales lead marked 'work first'",
+      "category": "human review",
+      "points": 30,
+      "cap_group": "human",
+      "status": "live",
+      "when": [
+        {
+          "field": "review",
+          "op": "==",
+          "value": "work_first"
+        }
+      ],
+      "sentence": "{company} was marked work-first in a sales review (internal, never in copy)",
+      "copy_safe": false,
+      "date_field": "review_date",
+      "window_days": 180
+    },
+    {
+      "id": "buyer_role_posted",
+      "label": "Job posted in the buyer function",
+      "category": "hiring",
+      "points": 25,
+      "cap_group": "hiring",
+      "status": "live",
+      "when": [
+        {
+          "field": "buyer_role_title",
+          "op": "present"
+        }
+      ],
+      "date_field": "buyer_role_date",
+      "window_days": 120,
+      "sentence": "{company} posted a {buyer_role_title} role on {buyer_role_date}"
+    },
+    {
+      "id": "aggressive_hiring",
+      "label": "Aggressive hiring in the served team",
+      "category": "hiring",
+      "points": 20,
+      "cap_group": "hiring",
+      "status": "live",
+      "when": [
+        {
+          "field": "hiring_pace",
+          "op": "==",
+          "value": "aggressive"
+        }
+      ],
+      "sentence": "{company} has posted {open_served_roles} roles in the team in the last 90 days",
+      "date_field": "counts_checked",
+      "window_days": 90
+    },
+    {
+      "id": "new_buyer_exec",
+      "label": "New exec in the buyer function",
+      "category": "hiring",
+      "points": 30,
+      "cap_group": "hiring",
+      "status": "parked",
+      "when": [
+        {
+          "field": "buyer_exec_hired_date",
+          "op": "present"
+        }
+      ],
+      "date_field": "buyer_exec_hired_date",
+      "window_days": 90,
+      "sentence": "{company} hired {buyer_exec_name} as {buyer_exec_title} on {buyer_exec_hired_date}"
+    },
+    {
+      "id": "acquisition_as_acquirer",
+      "label": "Acquired a company",
+      "category": "event",
+      "points": 20,
+      "cap_group": "event",
+      "status": "live",
+      "when": [
+        {
+          "field": "acquisition_role",
+          "op": "==",
+          "value": "acquirer"
+        }
+      ],
+      "date_field": "acquisition_date",
+      "window_days": 180,
+      "sentence": "{company} announced the {acquisition_name} acquisition on {acquisition_date}"
+    },
+    {
+      "id": "funding_recent",
+      "label": "Funding round, last 12 months",
+      "category": "financial",
+      "points": 15,
+      "cap_group": "financial",
+      "status": "live",
+      "when": [
+        {
+          "field": "funding_round",
+          "op": "present"
+        }
+      ],
+      "date_field": "funding_date",
+      "window_days": 365,
+      "sentence": "{company} raised a {funding_round} on {funding_date}"
+    },
+    {
+      "id": "web_key_page",
+      "label": "Visited pricing, demo or integrations",
+      "category": "intent",
+      "points": 20,
+      "cap_group": "web",
+      "status": "live",
+      "when": [
+        {
+          "field": "web_key_page",
+          "op": "truthy"
+        }
+      ],
+      "date_field": "web_last_visit",
+      "window_days": 30,
+      "sentence": "Someone at {company} looked at pricing on {web_last_visit} (never mention in copy)",
+      "copy_safe": false
+    },
+    {
+      "id": "li_engaged_competitor",
+      "label": "Engaged with a competitor's LinkedIn post",
+      "category": "social",
+      "points": 15,
+      "cap_group": "social",
+      "status": "parked",
+      "when": [
+        {
+          "field": "li_competitor_engagers",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "date_field": "li_last_engaged",
+      "window_days": 60,
+      "sentence": "People at {company} have been engaging with posts on this topic"
+    },
+    {
+      "id": "ratio_stretched",
+      "label": "Buyer function stretched thin",
+      "category": "pressure",
+      "points": 15,
+      "cap_group": "ratio",
+      "status": "live",
+      "when": [
+        {
+          "field": "coverage_ratio",
+          "op": ">",
+          "value": 100
+        }
+      ],
+      "sentence": "{company}: about {coverage_ratio} people served per person in the function (caller context, never in copy)",
+      "copy_safe": false,
+      "date_field": "counts_checked",
+      "window_days": 90
+    }
   ]
 }

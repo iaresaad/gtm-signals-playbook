@@ -28,21 +28,33 @@ def has_phrase(text, phrase):
     return re.search(r"(?<![A-Za-z])" + re.escape(phrase.lower()) + r"(?![A-Za-z])", text.lower()) is not None
 
 
+DATE = re.compile(r"\b(\d{4}-\d{2}-\d{2}|\d{1,2} (January|February|March|April|May|June|July|August|September|October|"
+                  r"November|December)|(January|February|March|April|May|June|July|August|September|October|"
+                  r"November|December)( \d{1,2})?|(this|last) (week|month|quarter)|since \w+)\b", re.I)
+URL = re.compile(r"https?://\S+")
+
+
 def check(draft, rules):
+    """List of problems; an empty list means the draft passes. A draft the writer declined (no_draft_reason with
+    no paragraphs) is not checked."""
     problems = []
     subject = (draft.get("subject") or "").strip()
-    paras = draft.get("paragraphs") or [p.strip() for p in re.split(r"\n\s*\n", draft.get("body") or "") if p.strip()]
+    paras = draft.get("paragraphs")
+    if isinstance(paras, str):
+        paras = None
+        draft = dict(draft, body=draft["paragraphs"])
+    paras = paras or [p.strip() for p in re.split(r"\n\s*\n", draft.get("body") or "") if p.strip()]
     body = "\n\n".join(paras)
 
     if not paras:
-        return ["empty body"]
+        return [] if draft.get("no_draft_reason") else ["empty body"]
     n = len(words(body))
     if n > rules.get("max_words", 10**6):
         problems.append(f"{n} words, limit {rules['max_words']}")
     if rules.get("paragraphs") and len(paras) != rules["paragraphs"]:
         problems.append(f"{len(paras)} paragraphs, expected {rules['paragraphs']}")
 
-    first = " ".join(words(body)[:4]).lower().split()
+    first = [re.sub(r"['’](re|m|ve|s|ll|d)$", "", w) for w in " ".join(words(body)[:4]).lower().split()]
     for w in rules.get("banned_first_words", []):
         if w.lower() in first:
             problems.append(f"'{w}' in the first four words")
@@ -56,10 +68,14 @@ def check(draft, rules):
         if has_phrase(paras[0], ph):
             problems.append(f"interpretation word in the fact paragraph: '{ph}'")
 
-    q = body.count("?")
+    plain = URL.sub("", body)
+    if rules.get("first_paragraph_needs_date") and not DATE.search(paras[0]):
+        problems.append("fact paragraph has no date")
+
+    q = plain.count("?") + plain.count("？")
     if q != rules.get("questions", 1):
         problems.append(f"{q} question marks, expected {rules.get('questions', 1)}")
-    if rules.get("question_only_in_last_paragraph") and any("?" in p for p in paras[:-1]):
+    if rules.get("question_only_in_last_paragraph") and any("?" in URL.sub("", p) for p in paras[:-1]):
         problems.append("question outside the last paragraph")
 
     for label, pat in rules.get("banned_patterns", {}).items():
@@ -85,7 +101,7 @@ def check(draft, rules):
         if s.get("sentence_case"):
             rest = subject.split()[1:]
             caps = [w for w in rest if w[:1].isupper() and not w.isupper()]
-            if len(rest) >= 3 and len(caps) > len(rest) / 2:
+            if len(rest) >= 2 and len(caps) > len(rest) / 2:
                 problems.append("subject looks Title Case, use sentence case")
     return problems
 
@@ -103,15 +119,20 @@ def main():
     ap.add_argument("--drafts", required=True)
     a = ap.parse_args()
     rules = json.load(open(a.rules))
-    bad = 0
+    bad = skipped = 0
     drafts = load(a.drafts)
     for i, d in enumerate(drafts):
+        if not (d.get("paragraphs") or d.get("body")) and d.get("no_draft_reason"):
+            print(f"{d.get('id', i + 1)}: no draft ({d['no_draft_reason']})")
+            skipped += 1
+            continue
         problems = check(d, rules)
         if problems:
             bad += 1
             for p in problems:
                 print(f"{d.get('id', i + 1)}: {p}")
-    print(f"\n{len(drafts) - bad} of {len(drafts)} drafts pass", file=sys.stderr)
+    print(f"\n{len(drafts) - bad - skipped} of {len(drafts) - skipped} drafts pass"
+          + (f" ({skipped} with no draft)" if skipped else ""), file=sys.stderr)
     sys.exit(1 if bad else 0)
 
 

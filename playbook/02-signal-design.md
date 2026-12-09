@@ -27,13 +27,13 @@ Start from this list, keep what fits your pain, and add your own. Each row is on
 
 | Signal | Means | Window |
 |---|---|---|
-| First hire in the buyer function | Budget just appeared; they'll buy tools in the first 90 days | 90 days |
-| New exec in the buyer function | New leaders change tools in their first two quarters | 90 days |
+| First hire in the buyer function | Budget just appeared; new hires tend to set up their tools early | 90 days |
+| New exec in the buyer function | New leaders often review tools in their first months | 90 days |
 | Open role in the buyer function | The team is growing or someone left; either way there's work piling up | While posted, max 120 days |
 | Unusual title in open roles (e.g. "AI Enablement Lead") | They're redesigning the function | While posted |
 | Aggressive hiring in the team you serve | Your product's load grows with headcount | Last 90 days |
 | New senior leader in the team you serve | New leaders bring new tools and want quick wins | 90 days |
-| Champion moved to a new company | A past user or buyer in a new seat. Often the best signal there is | 120 days |
+| Champion moved to a new company | A past user or buyer in a new seat. They already know the product | 120 days |
 
 ### Company events
 
@@ -89,6 +89,6 @@ Mark every signal with one of:
 
 ## How we picked ours
 
-We wrote the full list (about 30 signals) in week one, then cut it to what could fire with the tools we had. Twelve went live. The rest stayed parked until a tool justified its cost: social listening was parked until the company ran ads, then a cheaper LinkedIn engagement tool made it worth turning on.
+We wrote the full list (about 30 signals) in week one, then cut it to what could fire with the tools we had. Twelve went live, plus two levels of human review. The rest stayed parked until a tool justified its cost: social listening was parked until the company ran ads, then a cheaper LinkedIn engagement tool made it worth turning on.
 
 Start with five to eight live signals. You can't tell which ones matter until you've seen replies against them (see [10-measurement](10-measurement.md)).

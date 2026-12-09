@@ -2,32 +2,143 @@
   "_about": "Made-up second company: compliance automation for B2B SaaS (SOC 2, ISO 27001, regulatory frameworks). Same scorer, different floor, plays and signals. All thresholds provisional.",
   "score_version": "compliance-v1",
   "exclusions": [
-    {"field": "is_customer", "op": "truthy", "label": "customer"},
-    {"field": "open_deal", "op": "truthy", "label": "open deal"},
-    {"field": "is_competitor", "op": "truthy", "label": "compliance or audit vendor"}
+    {
+      "field": "is_customer",
+      "op": "truthy",
+      "label": "customer"
+    },
+    {
+      "field": "open_deal",
+      "op": "truthy",
+      "label": "open deal"
+    },
+    {
+      "field": "is_competitor",
+      "op": "truthy",
+      "label": "compliance or audit vendor"
+    }
   ],
   "floor": [
-    {"field": "industry_approved", "op": "truthy", "label": "not a B2B software company selling to businesses"},
-    {"field": "headcount", "op": ">=", "value": 50, "label": "under 50 employees"},
-    {"field": "headcount", "op": "<=", "value": 3000, "label": "over 3,000 employees (buys a GRC suite instead)"},
-    {"field": "engineer_count", "op": ">=", "value": 10, "label": "under 10 engineers"}
+    {
+      "field": "industry_approved",
+      "op": "truthy",
+      "label": "not a B2B software company selling to businesses"
+    },
+    {
+      "field": "headcount",
+      "op": ">=",
+      "value": 50,
+      "label": "under 50 employees"
+    },
+    {
+      "field": "headcount",
+      "op": "<=",
+      "value": 3000,
+      "label": "over 3,000 employees (buys a GRC suite instead)"
+    },
+    {
+      "field": "engineer_count",
+      "op": ">=",
+      "value": 10,
+      "label": "under 10 engineers"
+    }
   ],
   "derived": {
-    "engineers_per_security": ["engineer_count", "security_count"]
+    "engineers_per_security": [
+      "engineer_count",
+      "security_count"
+    ]
   },
   "filters": {
-    "security_team": {"field": "security_count", "bands": [[0, 1, "none"], [1, 3, "one_or_two"], [3, null, "team"]]},
-    "segment": {"field": "headcount", "bands": [[50, 250, "small"], [250, 1000, "mid"], [1000, null, "large"]]}
+    "security_team": {
+      "field": "security_count",
+      "bands": [
+        [
+          0,
+          1,
+          "none"
+        ],
+        [
+          1,
+          3,
+          "one_or_two"
+        ],
+        [
+          3,
+          null,
+          "team"
+        ]
+      ]
+    },
+    "segment": {
+      "field": "headcount",
+      "bands": [
+        [
+          50,
+          250,
+          "small"
+        ],
+        [
+          250,
+          1000,
+          "mid"
+        ],
+        [
+          1000,
+          null,
+          "large"
+        ]
+      ]
+    }
   },
   "plays": [
-    {"name": "Play A: first certification", "when": [{"field": "has_soc2", "op": "falsy"}]},
-    {"name": "Play B: scale compliance", "when": [{"field": "has_soc2", "op": "truthy"}]}
+    {
+      "name": "Play A: first certification",
+      "when": [
+        {
+          "field": "has_soc2",
+          "op": "falsy"
+        }
+      ]
+    },
+    {
+      "name": "Play B: scale compliance",
+      "when": [
+        {
+          "field": "has_soc2",
+          "op": "truthy"
+        }
+      ]
+    }
   ],
-  "caps": {"deals": 35, "security_hiring": 35, "regulatory": 30},
+  "caps": {
+    "deals": 35,
+    "security_hiring": 35,
+    "regulatory": 30
+  },
   "tiers": [
-    {"name": "Hot", "min": 70},
-    {"name": "Warm", "min": 25},
-    {"name": "Cold", "min": 1},
-    {"name": "Monitor", "min": 0}
+    {
+      "name": "Hot",
+      "min": 70
+    },
+    {
+      "name": "Warm",
+      "min": 25
+    },
+    {
+      "name": "Cold",
+      "min": 1
+    },
+    {
+      "name": "Monitor",
+      "min": 0
+    }
+  ],
+  "flags": [
+    {
+      "field": "sells_to_regulated",
+      "op": "truthy",
+      "label": "sells into a regulated sector: mention sector rules in messaging"
+    }
   ]
 }

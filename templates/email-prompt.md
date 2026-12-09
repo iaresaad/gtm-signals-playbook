@@ -8,6 +8,7 @@ Build this per contact from your tables. It holds only what the writer may use.
 
 ```json
 {
+  "prompt_version": "email-v3",
   "today": "2026-12-09",
   "company": "Northwind Payroll",
   "play": "Play 2: first platform",
@@ -15,7 +16,7 @@ Build this per contact from your tables. It holds only what the writer may use.
   "persona_branch": "B",
   "ask_style": "send_plan",
   "facts": [
-    {"type": "job_post", "text": "Sales Enablement Director role posted", "date": "2026-10-16", "source": "brief.jobs.0"},
+    {"type": "job_post", "text": "Sales Enablement Director role posted", "date": "2026-10-16", "source": "brief.facts.0"},
     {"type": "launch", "text": "Launched Northwind Benefits", "date": "2026-11-02", "source": "https://northwind.example/news/benefits"}
   ],
   "value_props": [
@@ -58,7 +59,7 @@ FOUR PARAGRAPHS, nothing else (greeting, signature and opt-out are added later):
 
 HARD RULES: under <110> words in the four paragraphs; no adjective about <Your company>; never say or imply a role is open or unfilled; never state their team size or headcount; no "?" outside the ask; subject in sentence case, at most 60 characters, about the reader's problem, no ?, !, re:, "quick question", "following up", "checking in". Every factual claim goes in claims with a source from allowed_sources or a Brief field path. No dated fact -> return paragraphs [] and a no_draft_reason.
 
-Return exactly the JSON schema below, nothing else.
+Return exactly the JSON schema below, nothing else. Copy brief.prompt_version into prompt_version.
 ```
 
 ## Output schema
@@ -66,7 +67,7 @@ Return exactly the JSON schema below, nothing else.
 ```json
 {
   "type": "object",
-  "required": ["subject", "signal", "paragraphs", "claims", "variant", "word_count", "no_draft_reason"],
+  "required": ["subject", "signal", "paragraphs", "claims", "variant", "word_count", "prompt_version", "no_draft_reason"],
   "properties": {
     "subject": {"type": "string"},
     "signal": {"type": "string"},
@@ -77,6 +78,7 @@ Return exactly the JSON schema below, nothing else.
       "opener": {"type": "string"}, "persona_branch": {"type": "string"},
       "icp_segment": {"type": "string"}, "ask": {"type": "string"}}},
     "word_count": {"type": "integer"},
+    "prompt_version": {"type": "string", "description": "copied from the Brief"},
     "no_draft_reason": {"type": "string"}
   }
 }

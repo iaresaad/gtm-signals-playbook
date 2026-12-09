@@ -33,6 +33,8 @@ Every week, new candidate companies come in from discovery searches, job posting
 | 10 | [Measurement](playbook/10-measurement.md) | What to track and how the score evolves |
 | 11 | [Lessons learned](playbook/11-lessons-learned.md) | Things that broke in production and the fix for each |
 | 12 | [Rollout plan](playbook/12-rollout-plan.md) | Week by week, from blank page to always-on |
+| 13 | [Architecture and stack](playbook/13-architecture-stack.md) | How the tables connect, the tools we used and alternatives, the research agent, warm routing, who does what |
+| | [Glossary](playbook/glossary.md) | Every term used here, in one line each |
 
 ## Messaging frameworks
 
@@ -40,7 +42,7 @@ Every week, new candidate companies come in from discovery searches, job posting
 
 ## Start here for your company
 
-1. Copy [`templates/company-profile.md`](templates/company-profile.md) and fill it in. It takes about two hours with someone who has been on sales calls.
+1. Copy [`templates/company-profile.md`](templates/company-profile.md) and fill it in. Budget half a day with someone who has been on sales calls, plus time to measure team sizes at 10 to 20 customers.
 2. Copy [`templates/signals.json`](templates/signals.json), [`templates/scoring.json`](templates/scoring.json) and [`templates/personas.json`](templates/personas.json). Delete the signals that don't apply, add your own.
 3. Score 30 accounts by hand in a spreadsheet, then with the tool:
    ```
@@ -57,13 +59,17 @@ Two filled-in examples show how the same method produces different systems:
 
 | Tool | What it does |
 |---|---|
-| [`tools/score.py`](tools/score.py) | Applies floor, filters, points, caps and tiers from your config to a CSV of accounts. Writes score, tier, signals fired, strongest signal and the score version |
-| [`tools/check_copy.py`](tools/check_copy.py) | Checks email drafts against hard rules (length, banned phrases, one question, subject rules) before anything is sent |
+| [`tools/score.py`](tools/score.py) | Applies floor, filters, points, caps and tiers from your config to a CSV of accounts. Writes score, tier, flags, signals fired, a copy-safe opening line, caller context and the score version. Stops with a list if the config reads a column your CSV lacks |
+| [`tools/check_copy.py`](tools/check_copy.py) | Checks email drafts against hard rules (length, banned phrases, a dated fact, "open role" phrasing, one question, subject rules) before anything is sent |
 
-Both use only the Python standard library (3.9+).
+Both use only the Python standard library (3.9+). Field reference: [`templates/README.md`](templates/README.md). The sending, reply-watching and alert scripts described in chapters 7 and 8 aren't included; those chapters are their spec. `python3 tools/test_tools.py` checks both against the examples; run it after changing a tool or config.
+
+## Using it with an AI assistant
+
+Point Claude, ChatGPT or Cursor at this repo and ask it to set up the system for your company. [`AGENTS.md`](AGENTS.md) tells it how: interview you with the company profile, write your configs, score a test list, draft messaging, and stop for your approval at each gate. In Claude Code, `CLAUDE.md` loads it automatically.
 
 ## What's deliberately not here
 
-- Vendor-specific build files (Clay table JSON, API bodies). Tools change; the method doesn't. Each chapter names what we used and why, so you can swap in your own.
+- Vendor-specific build files (Clay table JSON, API bodies). Each chapter names what we used and why, so you can swap in your own.
 - Any customer, prospect or contact data.
 - Copy to paste. The messaging chapter gives structures and rules. Copy written for another company's pain reads like it.

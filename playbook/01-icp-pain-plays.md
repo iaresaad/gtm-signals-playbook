@@ -4,7 +4,7 @@ Signals only work if you know what problem they're evidence of. This chapter tur
 
 Fill in [`templates/company-profile.md`](../templates/company-profile.md) as you go.
 
-## Step 1: write the pain as work, not as a category
+## Step 1: write the pain as work
 
 Bad: "Companies struggle with sales enablement."
 Good: "Every new AE takes five months to close a first deal, and the one enablement manager spends two days a week scheduling sessions and chasing quiz completions."
@@ -32,7 +32,7 @@ Ask: what must exist at a company for the product to make sense?
 | Data / analytics engineers | At least 3 data engineers, uses a cloud warehouse |
 | Finance teams at multi-entity companies | 2+ legal entities, a finance team of 5+ |
 
-Set the numbers from your customers, not from round numbers. Take your 10 to 20 best customers, measure each floor field for them, and set the floor just below the smallest. Our upper limits (1,000 sellers, 20,000 employees) came from the ICP description and were marked provisional until checked against the customer list. Mark yours the same way.
+Set the numbers from your customers. Take your 10 to 20 best customers, measure each floor field for them, and set the floor just below the smallest. Our upper limits (1,000 sellers, 20,000 employees) came from the ICP description and were marked provisional until checked against the customer list. Mark yours the same way.
 
 **Industry fit is a judgement, so a person makes it.** A numeric floor lets through companies whose "sellers" are retail floor staff or insurance agents. We had an AI propose fit with a written reason and a person approve it before anything was spent. Record every decision with its reason, so the next run doesn't ask again.
 
@@ -57,7 +57,7 @@ Write each one like this:
 | | Play 1 | Play 2 |
 |---|---|---|
 | Who | Established team, company growing fast | Team of one or two, company growing |
-| Filter match | Team size 4+ AND hiring pace aggressive | Team size 1 to 3, any hiring pace |
+| Filter match | Team size 4+ | Team size 1 to 3 |
 | The problem | Each unramped new hire costs money, and the cost scales with hiring | One or two people can't run five tools and still do the job |
 | The offer | Automate onboarding, show where ramp breaks | One platform to start with and grow into |
 | Strongest signals | Aggressive hiring, acquisition, product launch, new sales leader | First hire in the function, an exec hired, open role in the function |

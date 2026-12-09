@@ -39,8 +39,8 @@ The persona that converts best isn't always the most senior. Our founders said t
 
 | Segment / play | Primary | Backup | Escalation |
 |---|---|---|---|
-| Small, Play 2 | The one person doing the job, any seniority | A programme or sales-support hire | Sales leader (has budget, but don't open there) |
-| Mid, Play 1 | Programme or onboarding manager | Director / VP of the function (decides) | Sales leader |
+| Small, Play 2 | The one person doing the job, any seniority | The function leader, if there is one | Sales leader (has budget, but don't open there) |
+| Mid, Play 1 | Programme or onboarding manager (not an individual contributor) | Director / VP of the function (decides) | Sales leader |
 | Enterprise | The owner of the specific workflow you automate (e.g. Director of Sales Onboarding) | The programme manager under them | VP of the function. Skip the sales leader |
 
 Two to three contacts per queued account is enough. Cold accounts get the primary only.

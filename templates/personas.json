@@ -1,33 +1,134 @@
 {
-  "_about": "Title dictionary and persona map. Matching is case-insensitive after normalisation. A title counts if it matches an include rule and no exclude rule. Match each person's primary current job only. Expect several revisions in the first 100 accounts; record each in changelog.",
-  "normalise": {"&": "and", "sr.": "senior", "vp": "vice president", "gtm": "go-to-market", "mgr": "manager"},
-  "seniority_prefixes": ["head of", "vice president", "director", "senior manager", "manager", "lead", "senior", "principal", "specialist", "associate"],
+  "_about": "Title dictionary and persona map: the spec your people searches and title matching follow (no tool in this repo reads it). Normalise titles first, then a title counts for a group if it matches an include rule and no exclude rule. Match each person's primary current job only. Expect several revisions in the first 100 accounts; record each in changelog.",
+  "normalise": {
+    "&": "and",
+    "sr.": "senior",
+    "vp": "vice president",
+    "gtm": "go-to-market",
+    "mgr": "manager"
+  },
+  "seniority_prefixes": [
+    "head of",
+    "vice president",
+    "director",
+    "senior manager",
+    "manager",
+    "lead",
+    "senior",
+    "principal",
+    "specialist",
+    "associate"
+  ],
   "counts": {
+    "_how": "include_if_contains: the title contains any of these. must_also_contain_one_of: optional, and the title must also contain one of these (e.g. 'enablement' only counts with a sales word). include_exact: whole titles that count even without the qualifier. exclude_if_contains: never counts if any of these appear.",
     "buyer_count": {
-      "include_if_contains_all": [["<function word, e.g. enablement>"]],
-      "and_one_of": ["<qualifier, e.g. sales>", "revenue", "go-to-market", "field"],
-      "include_exact": ["<bare title that still counts, e.g. enablement manager>"],
-      "exclude_if_contains": ["<non-relevant function words, e.g. customer, talent, product>"]
+      "include_if_contains": [
+        "<function word, e.g. enablement>",
+        "<another, e.g. readiness>"
+      ],
+      "must_also_contain_one_of": [
+        "<qualifier, e.g. sales>",
+        "revenue",
+        "go-to-market",
+        "field"
+      ],
+      "include_exact": [
+        "<bare title that still counts, e.g. enablement manager>"
+      ],
+      "exclude_if_contains": [
+        "<non-relevant function words, e.g. customer, talent, product>"
+      ]
     },
     "served_count": {
-      "include_if_contains": ["account executive", "<other titles in the served team>"],
-      "exclude_if_contains": ["<roles that look similar but aren't, e.g. sales development>"]
+      "include_if_contains": [
+        "account executive",
+        "<other titles in the served team>"
+      ],
+      "must_also_contain_one_of": [],
+      "include_exact": [],
+      "exclude_if_contains": [
+        "<roles that look similar but aren't, e.g. sales development>"
+      ]
     }
   },
   "personas": [
-    {"id": "function_leader", "branch": "A", "atl": true, "titles": ["vice president <function>", "head of <function>", "director of <function>"],
-     "cares_about": "programme quality at scale, proving impact to leadership"},
-    {"id": "function_doer", "branch": "B", "atl": false, "titles": ["<function> manager", "<function> programme manager", "<function> specialist"],
-     "cares_about": "getting admin and busywork off their desk"},
-    {"id": "served_leader", "branch": "C", "atl": true, "titles": ["vice president sales", "chief revenue officer", "head of sales"],
-     "cares_about": "the business metric your product moves"}
+    {
+      "id": "function_leader",
+      "branch": "A",
+      "atl": true,
+      "titles": [
+        "vice president <function>",
+        "head of <function>",
+        "director of <function>"
+      ],
+      "cares_about": "programme quality at scale, proving impact to leadership"
+    },
+    {
+      "id": "programme_manager",
+      "branch": "B",
+      "atl": false,
+      "titles": [
+        "<function> programme manager",
+        "onboarding manager",
+        "training manager"
+      ],
+      "cares_about": "getting admin and busywork off their desk"
+    },
+    {
+      "id": "individual_contributor",
+      "branch": "B",
+      "atl": false,
+      "titles": [
+        "<function> specialist",
+        "<function> coordinator",
+        "<function> manager (no reports)"
+      ],
+      "cares_about": "the day-to-day workload. At small companies this is often the whole function"
+    },
+    {
+      "id": "workflow_owner",
+      "branch": "A",
+      "atl": false,
+      "titles": [
+        "director of <the workflow you automate, e.g. sales onboarding>"
+      ],
+      "cares_about": "the one workflow your product automates (enterprise point-solution entry)"
+    },
+    {
+      "id": "served_leader",
+      "branch": "C",
+      "atl": true,
+      "titles": [
+        "vice president sales",
+        "chief revenue officer",
+        "head of sales"
+      ],
+      "cares_about": "the business metric your product moves"
+    }
   ],
   "contact_plan": {
-    "small": {"primary": "function_doer", "backup": "function_leader", "escalation": "served_leader"},
-    "mid": {"primary": "function_doer", "backup": "function_leader", "escalation": "served_leader"},
-    "enterprise": {"primary": "workflow_owner", "backup": "function_doer", "escalation": "function_leader"}
+    "_how": "Who to contact first, second and third at each segment. Individual contributors are contacted only at small companies, where they are the function.",
+    "small": {
+      "primary": "individual_contributor or programme_manager (whoever is the function)",
+      "backup": "programme_manager",
+      "escalation": "served_leader"
+    },
+    "mid": {
+      "primary": "programme_manager",
+      "backup": "function_leader",
+      "escalation": "served_leader"
+    },
+    "enterprise": {
+      "primary": "workflow_owner",
+      "backup": "programme_manager",
+      "escalation": "function_leader"
+    }
   },
   "changelog": [
-    {"revision": 1, "date": "", "change": "first pass"}
+    {
+      "revision": 1,
+      "date": "",
+      "change": "first pass"
+    }
   ]
 }

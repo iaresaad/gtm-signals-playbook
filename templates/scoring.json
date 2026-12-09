@@ -1,38 +1,205 @@
 {
-  "_about": "Copy and edit. buyer_count = people in the function that buys (e.g. enablement, security, data engineering). served_count = the team your product serves or scales with (e.g. sellers, engineers). Mark every number calibrated or provisional in company-profile.md.",
+  "_about": "Copy and edit. Field reference: templates/README.md. Mark every number calibrated or provisional in company-profile.md.",
   "score_version": "v1",
   "exclusions": [
-    {"field": "is_customer", "op": "truthy", "label": "customer"},
-    {"field": "open_deal", "op": "truthy", "label": "open deal"},
-    {"field": "is_competitor", "op": "truthy", "label": "competitor or adjacent vendor"},
-    {"field": "do_not_contact", "op": "truthy", "label": "do not contact"}
+    {
+      "field": "is_customer",
+      "op": "truthy",
+      "label": "customer"
+    },
+    {
+      "field": "open_deal",
+      "op": "truthy",
+      "label": "open deal"
+    },
+    {
+      "field": "is_competitor",
+      "op": "truthy",
+      "label": "competitor or adjacent vendor"
+    },
+    {
+      "field": "do_not_contact",
+      "op": "truthy",
+      "label": "do not contact"
+    }
   ],
   "floor": [
-    {"field": "industry_approved", "op": "truthy", "label": "industry not approved by a person"},
-    {"field": "buyer_count", "op": ">=", "value": 1, "label": "no one in the buyer function"},
-    {"field": "served_count", "op": ">=", "value": 20, "label": "served team too small"},
-    {"field": "headcount", "op": "<=", "value": 20000, "label": "company too large (provisional)"}
+    {
+      "field": "industry_approved",
+      "op": "truthy",
+      "label": "industry not approved by a person"
+    },
+    {
+      "field": "buyer_count",
+      "op": ">=",
+      "value": 1,
+      "label": "no one in the buyer function"
+    },
+    {
+      "field": "served_count",
+      "op": ">=",
+      "value": 20,
+      "label": "served team too small"
+    },
+    {
+      "field": "served_count",
+      "op": "<=",
+      "value": 1000,
+      "label": "served team too large (provisional ceiling)"
+    },
+    {
+      "field": "headcount",
+      "op": "<=",
+      "value": 20000,
+      "label": "company too large (provisional)"
+    }
+  ],
+  "floor_overrides": [
+    {
+      "field": "review",
+      "op": "==",
+      "value": "work_first"
+    }
   ],
   "derived": {
-    "coverage_ratio": ["served_count", "buyer_count"],
-    "served_hiring_share": ["open_served_roles", "served_count"]
+    "coverage_ratio": [
+      "served_count",
+      "buyer_count"
+    ],
+    "served_hiring_share": [
+      "open_served_roles",
+      "served_count"
+    ]
   },
   "filters": {
-    "team_structure": {"field": "buyer_count", "bands": [[1, 4, "solo"], [4, 10, "lean"], [10, null, "established"]]},
-    "hiring_pace": {"field": "served_hiring_share", "bands": [[0, 0.10, "flat"], [0.10, 0.25, "moderate"], [0.25, null, "aggressive"]]},
-    "segment": {"field": "served_count", "bands": [[20, 150, "small"], [150, 1000, "mid"], [1000, null, "enterprise"]]}
+    "team_structure": {
+      "field": "buyer_count",
+      "bands": [
+        [
+          1,
+          4,
+          "solo"
+        ],
+        [
+          4,
+          10,
+          "lean"
+        ],
+        [
+          10,
+          null,
+          "established"
+        ]
+      ]
+    },
+    "hiring_pace": {
+      "field": "served_hiring_share",
+      "bands": [
+        [
+          0,
+          0.1,
+          "flat"
+        ],
+        [
+          0.1,
+          0.25,
+          "moderate"
+        ],
+        [
+          0.25,
+          null,
+          "aggressive"
+        ]
+      ]
+    },
+    "segment": {
+      "field": "served_count",
+      "bands": [
+        [
+          20,
+          150,
+          "small"
+        ],
+        [
+          150,
+          500,
+          "mid"
+        ],
+        [
+          500,
+          null,
+          "enterprise"
+        ]
+      ]
+    }
   },
   "plays": [
-    {"name": "Play 1", "when": [{"field": "team_structure", "op": "in", "value": ["lean", "established"]}]},
-    {"name": "Play 2", "when": [{"field": "team_structure", "op": "==", "value": "solo"}]}
+    {
+      "name": "Play 1",
+      "when": [
+        {
+          "field": "team_structure",
+          "op": "in",
+          "value": [
+            "lean",
+            "established"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Play 2",
+      "when": [
+        {
+          "field": "team_structure",
+          "op": "==",
+          "value": "solo"
+        }
+      ]
+    }
   ],
-  "caps": {"hiring": 35, "web": 25, "social": 25},
-  "combined_caps": [{"groups": ["ratio", "hiring"], "cap": 40}],
+  "caps": {
+    "hiring": 35,
+    "web": 25,
+    "social": 25
+  },
+  "combined_caps": [
+    {
+      "groups": [
+        "ratio",
+        "hiring"
+      ],
+      "cap": 40
+    }
+  ],
   "tiers": [
-    {"name": "Priority", "signal": "human_work_first"},
-    {"name": "Hot", "min": 60},
-    {"name": "Warm", "min": 30},
-    {"name": "Cold", "min": 1},
-    {"name": "Monitor", "min": 0}
+    {
+      "name": "Priority",
+      "signal": "human_work_first"
+    },
+    {
+      "name": "Hot",
+      "min": 60
+    },
+    {
+      "name": "Warm",
+      "min": 30
+    },
+    {
+      "name": "Cold",
+      "min": 1
+    },
+    {
+      "name": "Monitor",
+      "min": 0
+    }
+  ],
+  "flags": [
+    {
+      "field": "acquisition_role",
+      "op": "==",
+      "value": "target",
+      "label": "being acquired: likely buying freeze"
+    }
   ]
 }

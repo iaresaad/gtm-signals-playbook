@@ -1,6 +1,8 @@
 # 8. Always-on operations
 
-Once the first batch is approved and sent, the system runs every weekday without anyone touching it. That's only safe with guards at every step and a fast way to hear about replies.
+Once the first batch is approved and sent, the system runs every weekday without anyone touching it.
+
+This repo ships the scorer and the copy checker. The push scripts, reconcile step, reply watcher and Slack alerts described here were written for our own stack and aren't included; this chapter is their spec. An AI coding assistant can build them from it against your tools' APIs (see [AGENTS.md](../AGENTS.md)). That's only safe with guards at every step and a fast way to hear about replies.
 
 ## The daily loop
 
@@ -70,12 +72,27 @@ Ours crashed silently for six days after a LinkedIn campaign was deleted: the AP
 - A "stop" that fails because the lead or campaign is gone is logged as a no-op, so it doesn't retry every 15 minutes.
 - Check the watcher's log weekly, or have it post a daily "still running, N replies today" heartbeat.
 
+## After a reply
+
+1. **Classify** within the hour: interested, referral (they named someone else), not now, not interested, out of office, unsubscribe. Unsubscribes go on the suppression list immediately.
+2. **Book.** For interested replies, offer two times or a booking link in the first answer. Speed matters more than polish.
+3. **Hand off.** Agree in advance who takes the meeting (founder, AE) and what the brief contains: the opening line, caller context, the thread, and the account's tier and play.
+4. **Log it** wherever the team keeps pipeline, with the source, play, persona, strongest signal and score version from the lead. Without that, chapter 10's "meetings by signal" can't be answered.
+5. **Referrals** become new contacts at the same account, with the referrer's name as the opening fact (with permission).
+
+## Re-contact and decay
+
+- **Cooldown.** A person who finished a sequence without replying isn't contacted again for 90 days, and only with a new dated signal. A "not now" gets a reminder at the time they named. A "no" or an unsubscribe is permanent.
+- **New signal on a worked account.** Re-score it. If it moved up a tier, contact a different persona first, opening with the new fact.
+- **Monitor accounts** stay in the universe and are re-checked each weekly run; they move up when something fires.
+- **Re-score weekly.** Signals expire; an account's tier should fall when its facts get old.
+
 ## Weekly checks (15 minutes)
 
 - Credit balances on every paid tool
 - Rows stalled at each step (counts by status)
 - Held drafts and why
-- Bounce rate per mailbox
+- Bounce rate per mailbox (pause any above 2%)
 - Sender connection status on LinkedIn
 - The reply log: anything not picked up?
 - The runbook: does it still match reality?
