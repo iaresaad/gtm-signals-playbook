@@ -37,6 +37,27 @@ Every week, new candidate companies come in from discovery searches, job posting
 | 14 | [Signal tracking](playbook/14-signal-tracking.md) | Where each signal is stored, update rules, expiry, product usage, static tiers that signals raise, alerts, pull vs push, keeping sources honest |
 | | [Glossary](playbook/glossary.md) | Every term used here, in one line each |
 
+### Part 2: the full engine
+
+Chapters 0 to 14 build the scoring and sending machine. Part 2 covers everything around it: every lead source, the people who work the leads, agencies, and how it is measured.
+
+| # | File | What you get |
+|---|---|---|
+| 15 | [The whole engine](playbook/15-the-engine.md) | Every lead source and channel on one page, what the build taught us, where to start |
+| 16 | [Leads, stages and stacking](playbook/16-leads-and-funnel.md) | The lead object, stages, lead source vs deal source, signal stacking |
+| 17 | [Routing, SLAs and the chase](playbook/17-routing-slas.md) | Who owns which lead, the 2, 3 and 6 day chase ladder, the daily check |
+| 18 | [How to work each lead source](playbook/18-working-each-source.md) | What each source means, how to open, what to ask for |
+| 19 | [Calls that book meetings](playbook/19-calls-that-book.md) | Anatomy of a booked call, six patterns, objections, the review loop |
+| 20 | [The SDR team](playbook/20-sdr-team.md) | Queues, sequences, rhythm, metrics, credit, onboarding, hiring |
+| 21 | [Agencies](playbook/21-agencies.md) | Two-way data, attribution rules, the scorecard, when to cut |
+| 22 | [Other plays](playbook/22-other-plays.md) | Exec outreach, event interest lists, gifting, competitive proof |
+| 23 | [Attribution and reporting](playbook/23-attribution-reporting.md) | Definitions, the SQL target, the weekly report, verification |
+| 24 | [AI operator](playbook/24-ai-operator.md) | Running the checks and reports with an AI assistant, safely |
+| 25 | [Economics and capacity](playbook/25-economics-capacity.md) | Working backwards from a revenue goal. Not in the original build |
+| 26 | [Governance](playbook/26-governance.md) | What is portable, consent, access, the pre-publish checklist |
+
+To document your own live system in this format, use [`prompts/build-playbook-from-a-live-system.md`](prompts/build-playbook-from-a-live-system.md).
+
 ## Messaging frameworks
 
 [`frameworks/messaging-frameworks.md`](frameworks/messaging-frameworks.md) has fill-in frameworks for every touch: the four-paragraph first email (fact, pain and outcome, proof, ask), persona branches, four ask styles, follow-ups, the LinkedIn peer-insight sequence, call openers, warm-signal messages, reply handling, and a pre-send checklist. Each one has worked examples from both example companies.
