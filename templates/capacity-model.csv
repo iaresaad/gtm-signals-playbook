@@ -1,0 +1,21 @@
+line,value,note
+new_revenue_goal,,per quarter
+average_deal_size,,from closed won
+deals_to_win,,goal / deal size
+win_rate_from_sql,,measured
+sqls_needed,,deals / win rate
+held_to_sql_rate,,measured
+held_meetings_needed,,sqls / held-to-sql
+show_rate,,measured
+meetings_to_book,,held / show rate
+lead_to_meeting_rate_product,,by source
+lead_to_meeting_rate_hand_raise,,by source
+lead_to_meeting_rate_engagement,,by source
+lead_to_meeting_rate_recycle,,by source
+lead_to_meeting_rate_cold,,by source
+leads_available_per_source,,the ceiling of each source
+warm_leads_per_sdr_per_week,,measured
+sdrs_needed,,
+cost_per_sql_sdr,,fully loaded
+cost_per_sql_agency,,
+cost_per_sql_automated,,

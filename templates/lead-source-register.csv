@@ -1,0 +1,13 @@
+source_value,family,what_creates_it,set_by,intent,owner_rule,sla_days,chase_channel,opening_line,ask,sequence,status,notes
+product_signup,touched the product,New account in the product,workflow,high,AE if account owned else SDR,0,ae-chase or sdr-chase,"You signed up. Was that for you, or are you building a case?",20 minutes on what self-serve does not show,product-signup,live,Call the same day
+returning_user,touched the product,Dormant user active again,workflow,high,AE if account owned else SDR,1,,"You signed up a while back. What were you looking for?",A session on that question,returning-user,live,
+form,raised a hand,Form submitted,workflow,high,AE,0,,Follow up on what they asked for,The meeting they implied,form,live,
+content_download,raised a hand,Gated content downloaded,workflow,medium,AE if account owned else SDR,2,,"You downloaded [title]. What are you working on that made it relevant?",A working session on that project,content,live,
+event_interest,raised a hand,Signed up for or marked interest in an event,import,low to medium,SDR,3,,Use the session topic,Nurture unless they raise a project,event,live,Grade emails before use
+own_engagement,watching,Engaged with your page or your people's posts,engagement tool,low,SDR,5,,Familiarity then a problem,A short call on the problem,engagement,live,Do not say how you know
+competitor_engagement,watching,Engaged with a competitor's posts,engagement tool,low,SDR,5,,Ask how they do the job today,Comparison only if they are looking,competitor-engagement,live,Do not lead with the competitor
+website_visit,watching,Identified visit to the website,visitor tool,low,SDR,5,,Use only with another signal,As for the stronger signal,,live,
+lost_deal_recycle,history,Lost deal older than the cooling-off period,workflow,medium,SDR,3,,What changed on our side. What changed on yours?,Pick up where it stopped,recycle,live,Read the old deal first
+exec_outreach,history,Reply to an executive's LinkedIn message,manual,medium,named owner,0,,Reference the open conversation,Move fast and keep the exec copied,,live,
+customer_referral,history,Customer introduction,manual,high,AE,0,,Name the customer,The meeting,,live,
+cold_outbound,no signal,Rep or machine picks from the tiered list,rep or machine,none,SDR round robin,,,A dated company fact and a problem,A question they can answer,cold,live,Not a signal
