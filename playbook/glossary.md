@@ -51,3 +51,15 @@
 | **Warm-up** | Sending low volumes between mailboxes for weeks so a new mailbox builds a sending reputation |
 | **Waterfall** | Trying data providers one after another until one returns a value, paying only for the first hit |
 | **Window** | How long a signal stays valid after its date |
+| **Booking credit** | Credit for booking the meeting. Separate from origination |
+| **Chase ladder** | The escalating reminders when a lead sits unworked (2, 3 and 6 days in our build) |
+| **Deal source** | The channel used to book the meeting. Never used to size the engine |
+| **Engine** | Every lead source and every channel that works leads, measured in one funnel |
+| **Lead** | One person at one company with one reason to contact them. Lives in its own pipeline |
+| **Lead source** | The signal that created the lead, set by the system |
+| **Origination** | Credit for creating the lead, wherever it was booked |
+| **Pure cold** | No signal on the contact and no earlier deal on the account |
+| **Recycle** | A lost deal put back into the lead pipeline to be worked again |
+| **Signal stacking** | Counting distinct signals per account across all sources to rank who to work next |
+| **SQL** | A held meeting whose deal is still open, or was lost after the first meeting. Define your own in `templates/definitions.md` |
+| **Unworked** | No logged call, email or LinkedIn touch since the lead was created |
